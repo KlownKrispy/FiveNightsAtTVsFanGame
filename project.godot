@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="OfficeTest"
-run/main_scene="uid://btux4vr61q4gb"
+run/main_scene="uid://cvwyptpf5xbu4"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -9,6 +9,16 @@ var _currentTime: int = 0
 
 var _secondsPerMinute := 1
 
+var _isDayTime := false
+func set_daytime(isDay: bool) -> void:
+	_isDayTime = isDay
+	if isDay:
+		night_changed.emit()
+func is_daytime() -> bool:
+	return _isDayTime
+func is_nighttime() -> bool:
+	return not is_daytime()
+
 func get_current_time() -> int:
 	return _currentTime
 

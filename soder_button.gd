@@ -10,10 +10,14 @@ signal on_interact
 var disabled := true
 
 func _ready() -> void:
-	set_disabled(true)
 	MinigameTracker.coins_changed.connect(_coins_changed)
+	_coins_changed(0, MinigameTracker.coinsBalance)
+	Night.night_changed.connect(_coins_changed.bind(0, MinigameTracker.coinsBalance))
 
 func _coins_changed(_amount: int, total: int) -> void:
+	if Night.is_daytime():
+		set_disabled(true)
+		return
 	set_disabled(total < cost)
 
 func set_disabled(v: bool) -> void:
