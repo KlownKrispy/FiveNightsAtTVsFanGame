@@ -27,6 +27,10 @@ signal printer_error_resolved
 
 signal radio_moved(oldCamIDs: Array[String], newCamIDs: Array[String])
 signal tv_moved(oldCamIDs: Array[String], newCamIDs: Array[String])
+
+signal on_tv_cheese_state_changed(cheesed: bool)
+signal on_radio_cheese_state_changed(cheesed: bool)
+signal on_internet_cheese_state_changed(cheesed: bool)
 @warning_ignore_restore("unused_signal")
 
 var showUIButtons := true

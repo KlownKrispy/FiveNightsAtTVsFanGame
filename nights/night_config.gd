@@ -27,6 +27,7 @@ extends Resource
 @export var radioMaxHealth := 9.0
 @export var radioRegen := 1.0
 @export var radioDamageFromFlashlight := 1.0
+@export var radioCheeseTime := 120.0
 var radioMinMoveTime: float:
 	get:
 		if Night.is_in_overtime():
@@ -58,6 +59,7 @@ var radioMoveChance: float:
 @export_subgroup("")
 @export var tvAttackTime := 10.0
 @export var tvHideTime := 2.0
+@export var tvCheeseTime := 120.0
 var tvMinMoveTime: float:
 	get:
 		if Night.is_in_overtime():
@@ -82,6 +84,7 @@ var tvMoveChance: float:
 @export var computerInitialWindAmount: float = 30.0
 @export var computerWindGracePeriod: float = 5.0
 @export var computerWindPerSecond: float = 5.0
+@export var internetCheeseTime := 120.0
 #endregion Computer
 
 #region Printer

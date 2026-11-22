@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dmphf4gt2sdfe"]
+
+[ext_resource type="Shader" uid="uid://b0smasbk75qh" path="res://vending/cheez_button.gdshader" id="1_b1ob4"]
+[ext_resource type="Script" uid="uid://bjv1134v3070o" path="res://vending/cheez_ui.gd" id="1_xwcsf"]
+[ext_resource type="Texture2D" uid="uid://c625ibcahc6tp" path="res://UI/dialogue/character_portraits/radio.png" id="2_xwcsf"]
+[ext_resource type="Texture2D" uid="uid://bvoarruwv04cj" path="res://UI/dialogue/character_portraits/tv.png" id="3_lnjfj"]
+[ext_resource type="Texture2D" uid="uid://dw17urp6662iu" path="res://UI/dialogue/character_portraits/internet.png" id="4_jvl5u"]
+[ext_resource type="Texture2D" uid="uid://cb4wpk0t213rp" path="res://vending/exit.png" id="5_gqtvi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b8e61"]
+shader = ExtResource("1_b1ob4")
+shader_parameter/enable = false
+shader_parameter/modulate = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ivk3b"]
+shader = ExtResource("1_b1ob4")
+shader_parameter/enable = false
+shader_parameter/modulate = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r03p0"]
+shader = ExtResource("1_b1ob4")
+shader_parameter/enable = false
+shader_parameter/modulate = Vector4(1, 1, 1, 1)
+
+[node name="CheezUI" type="Control" unique_id=1088254300]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xwcsf")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=766399766]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -278.0
+offset_top = -256.0
+offset_right = 278.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1547660779]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1027791893]
+layout_mode = 2
+text = "Get Cheezed!"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=26166987]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/VBoxContainer" unique_id=356881605]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=619792871]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/GridContainer/MarginContainer" unique_id=2092413923]
+layout_mode = 2
+
+[node name="CheeseRadio" type="TextureButton" parent="PanelContainer/VBoxContainer/GridContainer/MarginContainer/PanelContainer" unique_id=728009127]
+material = SubResource("ShaderMaterial_b8e61")
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("2_xwcsf")
+stretch_mode = 0
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1104829305]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/GridContainer/MarginContainer2" unique_id=1814374549]
+layout_mode = 2
+
+[node name="CheeseTV" type="TextureButton" parent="PanelContainer/VBoxContainer/GridContainer/MarginContainer2/PanelContainer" unique_id=1135533616]
+material = SubResource("ShaderMaterial_ivk3b")
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("3_lnjfj")
+stretch_mode = 0
+
+[node name="MarginContainer3" type="MarginContainer" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=233765710]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/GridContainer/MarginContainer3" unique_id=1301995097]
+layout_mode = 2
+
+[node name="CheeseInternet" type="TextureButton" parent="PanelContainer/VBoxContainer/GridContainer/MarginContainer3/PanelContainer" unique_id=1513700866]
+material = SubResource("ShaderMaterial_r03p0")
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("4_jvl5u")
+stretch_mode = 0
+
+[node name="CloseCheezUIButton" type="TextureButton" parent="." unique_id=1799073852]
+layout_mode = 0
+offset_left = 1211.0
+offset_top = 286.0
+offset_right = 1236.0
+offset_bottom = 311.0
+texture_normal = ExtResource("5_gqtvi")
+stretch_mode = 4
+
+[node name="RadioCheeseTimer" type="Timer" parent="." unique_id=409631833]
+wait_time = 120.0
+one_shot = true
+
+[node name="TVCheeseTimer" type="Timer" parent="." unique_id=593549555]
+wait_time = 120.0
+one_shot = true
+
+[node name="InternetCheeseTimer" type="Timer" parent="." unique_id=916101122]
+wait_time = 120.0
+one_shot = true
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/GridContainer/MarginContainer/PanelContainer/CheeseRadio" to="." method="_on_cheese_radio_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/GridContainer/MarginContainer2/PanelContainer/CheeseTV" to="." method="_on_cheese_tv_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/GridContainer/MarginContainer3/PanelContainer/CheeseInternet" to="." method="_on_cheese_internet_pressed"]
+[connection signal="pressed" from="CloseCheezUIButton" to="." method="_on_close_cheez_ui_button_pressed"]
+[connection signal="timeout" from="RadioCheeseTimer" to="." method="_on_radio_cheese_timer_timeout"]
+[connection signal="timeout" from="TVCheeseTimer" to="." method="_on_tv_cheese_timer_timeout"]
+[connection signal="timeout" from="InternetCheeseTimer" to="." method="_on_internet_cheese_timer_timeout"]

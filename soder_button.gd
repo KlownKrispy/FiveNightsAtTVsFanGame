@@ -30,6 +30,8 @@ func set_disabled(v: bool) -> void:
 func interact(_player: DayPlayer = null) -> void:
 	if animation_player.is_playing():
 		return
+	if not EventBus.showUIButtons:
+		return
 	click_noise.play()
 	animation_player.play("pressed")
 	if disabled:

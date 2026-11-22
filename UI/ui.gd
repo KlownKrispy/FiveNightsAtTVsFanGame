@@ -12,12 +12,21 @@ func _ready() -> void:
 	_update_buttons()
 	EventBus.camera_finished_moving.connect(_on_camera_finished_moving)
 
+var lastShowButtons := true
 func _process(_delta: float) -> void:
 	if not EventBus.showUIButtons:
 		if changing:
+			lastShowButtons = EventBus.showUIButtons
 			return
 		changing = true
 		_update_buttons()
+	else:
+		if lastShowButtons:
+			lastShowButtons = EventBus.showUIButtons
+			return
+		changing = false
+		_update_buttons()
+	lastShowButtons = EventBus.showUIButtons
 
 # TODO
 func _change_state(newState: EventBus.CameraState) -> void:
@@ -34,14 +43,13 @@ func _change_state(newState: EventBus.CameraState) -> void:
 func _update_buttons() -> void:
 	# default to invisible
 	var buttonVisibility = {left_button: false, right_button: false, up_button: false, down_button: false}
-	coins_panel.visible = false
+	coins_panel.visible = (state == EventBus.CameraState.RIGHT)
 	if EventBus.showUIButtons and not changing:
 		match state:
 			EventBus.CameraState.LEFT:
 				buttonVisibility[right_button] = true
 			EventBus.CameraState.RIGHT:
 				buttonVisibility[left_button] = true
-				coins_panel.visible = true
 			EventBus.CameraState.FORWARD:
 				buttonVisibility[left_button] = true
 				buttonVisibility[right_button] = true
