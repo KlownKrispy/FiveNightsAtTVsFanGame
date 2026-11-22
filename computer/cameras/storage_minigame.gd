@@ -29,11 +29,11 @@ func _process(delta: float) -> void:
 		if windAmount == 0 and wind_grace_timer.is_stopped() and not EventBus.forceCameraForward:
 			wind_grace_timer.start(windGracePeriod)
 	wind_progress.value = windAmount
-	if oldWind >= 0.25 * maxWind and windAmount < 0.25 * maxWind:
+	if oldWind >= 0.66 * maxWind and windAmount < 0.66 * maxWind:
 		EventBus.computer_low.emit()
-	if oldWind > 0 and windAmount <= 0:
+	if oldWind >= 0.33 * maxWind and windAmount < 0.33 * maxWind:
 		EventBus.computer_empty.emit()
-	if oldWind < 0.25 * maxWind and windAmount >= 0.25 * maxWind:
+	if oldWind < 0.66 * maxWind and windAmount >= 0.66 * maxWind:
 		EventBus.computer_error_silence.emit()
 
 func _night_changed():
@@ -51,4 +51,4 @@ func _on_wind_button_button_down() -> void:
 	_winding = true
 
 func _on_wind_grace_timer_timeout() -> void:
-	EventBus.wind_attack.emit()
+	pass #EventBus.wind_attack.emit()

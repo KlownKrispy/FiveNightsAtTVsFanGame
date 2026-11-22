@@ -58,13 +58,32 @@ func end_night() -> void:
 
 func _ready() -> void:
 	_minuteTimer = Timer.new()
+	_minuteTimer.one_shot = true
 	add_child(_minuteTimer)
 	_minuteTimer.timeout.connect(_on_minute_timer_timeout)
+	EventBus.computer_empty.connect(_on_computer_empty)
+	EventBus.computer_low.connect(_on_computer_low)
+	EventBus.computer_error_silence.connect(_on_computer_fullish)
 	start_night()
+
+var _activeTimeDilation := 1.0
+func _on_computer_empty() -> void:
+	_activeTimeDilation = get_current_night().internetEmptyTimeDilation
+func _on_computer_low() -> void:
+	_activeTimeDilation = get_current_night().internetNormalTimeDilation
+func _on_computer_fullish() -> void:
+	_activeTimeDilation = get_current_night().internetBonusTimeDilation
+
+func get_time_dilation() -> float:
+	return _activeTimeDilation
+
+func get_current_seconds_per_minute() -> float:
+	return _secondsPerMinute * get_time_dilation()
 
 func start_night() -> void:
 	_currentTime = get_current_night().nightTimeStart
-	_minuteTimer.start(_secondsPerMinute)
+	_activeTimeDilation = get_current_night().internetBonusTimeDilation
+	_minuteTimer.start(get_current_seconds_per_minute())
 	night_changed.emit()
 
 func get_current_night() -> NightConfig:
@@ -75,6 +94,7 @@ func _on_minute_timer_timeout() -> void:
 	_currentTime += 1
 	if (_currentTime % 60) == 0:
 		hour_passed.emit()
+	_minuteTimer.start(get_current_seconds_per_minute())
 
 signal night_changed
 signal minute_passed

@@ -80,11 +80,14 @@ var tvMoveChance: float:
 #region Computer
 @export_group("Computer", "computer")
 @export var computerActive: bool = true
-@export var computerMaxWindSeconds: float = 30.0
-@export var computerInitialWindAmount: float = 30.0
-@export var computerWindGracePeriod: float = 5.0
-@export var computerWindPerSecond: float = 5.0
+@export var computerMaxWindSeconds: float = 60.0
+@export var computerInitialWindAmount: float = 60.0
+@export var computerWindGracePeriod: float = 0.0
+@export var computerWindPerSecond: float = 10.0
 @export var internetCheeseTime := 120.0
+@export var internetEmptyTimeDilation := 2.0
+@export var internetNormalTimeDilation := 1.0
+@export var internetBonusTimeDilation := 1.0 / 1.5
 #endregion Computer
 
 #region Printer
