@@ -40,6 +40,16 @@ func _ready() -> void:
 	move_timer.start(randf_range(minMoveTime, maxMoveTime))
 	EventBus.on_change_state.connect(_on_camera_change_state)
 	EventBus.flashlight_triggered.connect(_flashlight_triggered)
+	EventBus.on_radio_cheese_state_changed.connect(_on_cheese_state_changed)
+
+func _on_cheese_state_changed(cheesed: bool) -> void:
+	if cheesed:
+		_emit_move_signal(currentState, states[0])
+		currentState = states[0]
+		animation_player.play(currentState)
+		process_mode = Node.PROCESS_MODE_DISABLED
+	else:
+		process_mode = Node.PROCESS_MODE_INHERIT
 
 func _process(delta: float) -> void:
 	if not _is_on_attack_state():

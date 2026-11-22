@@ -4,4 +4,7 @@
 
 [resource]
 script = ExtResource("1_ykqfg")
+radioCheeseTime = 4.0
+tvCheeseTime = 4.0
+internetCheeseTime = 4.0
 metadata/_custom_type_script = "uid://7cbf7kymqig"
