@@ -17,6 +17,12 @@ var windPerSecond: float:
 func _ready() -> void:
 	Night.night_changed.connect(_night_changed)
 	_night_changed()
+	EventBus.on_internet_cheese_state_changed.connect(_on_cheese_state_changed)
+
+var _isCheesed := false
+
+func _on_cheese_state_changed(cheesed: bool):
+	_isCheesed = cheesed
 
 func _process(delta: float) -> void:
 	var oldWind := windAmount
@@ -25,9 +31,11 @@ func _process(delta: float) -> void:
 			wind_grace_timer.stop()
 		windAmount = clampf(windAmount + windPerSecond * delta, 0, maxWind)
 	else:
-		windAmount = clampf(windAmount - delta, 0, maxWind)
-		if windAmount == 0 and wind_grace_timer.is_stopped() and not EventBus.forceCameraForward:
-			wind_grace_timer.start(windGracePeriod)
+		if not _isCheesed:
+			windAmount = clampf(windAmount - delta, 0, maxWind)
+		# Wind grace timer doesn't need to exist anymore now that it's a time dilation thing
+		#if windAmount == 0 and wind_grace_timer.is_stopped() and not EventBus.forceCameraForward:
+		#	wind_grace_timer.start(windGracePeriod)
 	wind_progress.value = windAmount
 	if oldWind >= 0.66 * maxWind and windAmount < 0.66 * maxWind:
 		EventBus.computer_low.emit()
