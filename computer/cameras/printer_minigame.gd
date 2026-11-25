@@ -17,10 +17,10 @@ func handle_visibility(camID: String) -> void:
 	_lastCamID = camID
 	if camID == "PrinterCamera":
 		printerVisited = true
-	status_label.visible = (camID == "PrinterCamera")
-	ink_button.visible = (camID == "CubicleCamera") and printerError == Printer.PrinterError.LOW_INK and printerVisited
-	paper_button.visible = (camID == "StorageCamera") and printerError == Printer.PrinterError.LOW_PAPER and printerVisited
-	food_button.visible = (camID == "BreakRoomCamera") and printerError == Printer.PrinterError.LOW_HUNGER and printerVisited
+	status_label.visible = (camID == "PrinterCamera") and not Night.is_daytime()
+	ink_button.visible = (camID == "CubicleCamera") and printerError == Printer.PrinterError.LOW_INK and printerVisited and not Night.is_daytime()
+	paper_button.visible = (camID == "StorageCamera") and printerError == Printer.PrinterError.LOW_PAPER and printerVisited and not Night.is_daytime()
+	food_button.visible = (camID == "BreakRoomCamera") and printerError == Printer.PrinterError.LOW_HUNGER and printerVisited and not Night.is_daytime()
 
 func _printer_errored(error: Printer.PrinterError) -> void:
 	printerError = error

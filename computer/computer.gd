@@ -17,7 +17,8 @@ func show_computer():
 func hide_computer():
 	EventBus.on_change_state.emit(EventBus.CameraState.CAMERAS, EventBus.CameraState.FORWARD)
 	EventBus.showUIButtons = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if not Night.is_daytime():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if cameras_ui.visible:
 		_set_camera_sound_listener_enabled(false)
 	games_ui.pause()

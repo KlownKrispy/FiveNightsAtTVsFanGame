@@ -58,7 +58,7 @@ func set_camera(camID: String):
 	else:
 		noise_player.stop()
 		noise_player.play("run")
-	storage_minigame.visible = (camID == "StorageCamera")
+	storage_minigame.visible = (camID == "StorageCamera") and not Night.is_daytime()
 	printer_minigame.handle_visibility(camID)
 
 func _on_printer_button_pressed() -> void:

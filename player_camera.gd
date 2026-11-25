@@ -21,8 +21,9 @@ func _input(event: InputEvent) -> void:
 	if not interact_ray.is_colliding():
 		return
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
 	var object := interact_ray.get_collider()
-	if object.get_parent() is not ComputerScreen:
+	if object.name != "ComputerScreenCollider":
 		return
 	var area: Area3D = object
 	"""
@@ -40,10 +41,10 @@ func _input(event: InputEvent) -> void:
 		event.position = mousePos
 	"""
 	if event is InputEventMouse:
-		var cs: ComputerScreen = area.get_parent()
+		var cs: ComputerScreen = area.computer
 		var cursor: Node2D = cs.get_node("Cursor")
 		event.position = cursor.position
-	area.get_viewport().push_input(event)
+	area.computer.get_viewport().push_input(event)
 func _process(_delta: float) -> void:
 	if EventBus.forceCameraForward:
 		if EventBus.currentCameraState != EventBus.CameraState.FORWARD:

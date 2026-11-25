@@ -12,8 +12,39 @@ var targetCameraAngle := Vector2.ZERO
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	EventBus.on_change_state.connect(_on_camera_change_state)
+
+func _on_camera_change_state(_oldState: EventBus.CameraState, newState: EventBus.CameraState) -> void:
+	if newState == EventBus.CameraState.FORWARD:
+		onComputer = false
+		camera_3d.make_current()
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		crosshair.visible = true
+
+var onComputer := false
+@onready var computer_interact_ray: RayCast3D = $ComputerCamera/ComputerInteractRay
+
+func _input_computer(event: InputEvent) -> void:
+	if not onComputer:
+		return
+	if not computer_interact_ray.is_colliding():
+		return
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	var object := computer_interact_ray.get_collider()
+	if object.name != "ComputerScreenCollider":
+		return
+	var area: Area3D = object
+	if event is InputEventMouse:
+		var cs: ComputerScreen = area.computer
+		var cursor: Node2D = cs.get_node("Cursor")
+		event.position = cursor.position
+	area.computer.get_viewport().push_input(event)
 
 func _input(event: InputEvent) -> void:
+	if onComputer:
+		_input_computer(event)
+		return
 	if event is not InputEventMouse:
 		return
 	if event is InputEventMouseMotion:
@@ -22,8 +53,57 @@ func _input(event: InputEvent) -> void:
 		lastMouseMotion += rel
 		return
 @onready var interact_ray: RayCast3D = $Camera3D/InteractRay
+@onready var animation_player: AnimationPlayer = $Camera3D/AnimationPlayer
+@onready var computer_camera: Camera3D = $ComputerCamera
+@onready var crosshair: TextureRect = $CenterContainer/Crosshair
+
+func _show_computer(collider: Area3D) -> void:
+	if "computer" not in collider:
+		return
+	onComputer = true
+	collider.computer.show_computer()
+	crosshair.visible = false
+	var positionIndexShow: int = 0
+	var rotationIndexShow: int = 0
+	var positionIndexReturn: int = 0
+	var rotationIndexReturn: int = 0
+	for ti in animation_player.get_animation("show_computer").get_track_count():
+		var path := animation_player.get_animation("show_computer").track_get_path(ti)
+		if path == NodePath(".:position"):
+			positionIndexShow = ti
+			continue
+		if path == NodePath(".:rotation"):
+			rotationIndexShow = ti
+			continue
+	for ti in animation_player.get_animation("return_from_computer").get_track_count():
+		var path := animation_player.get_animation("return_from_computer").track_get_path(ti)
+		if path == NodePath(".:position"):
+			positionIndexReturn = ti
+			continue
+		if path == NodePath(".:rotation"):
+			rotationIndexReturn = ti
+			continue
+	var target := Vector3(0, 1.977, -1.463) - camera_3d.global_position
+	# this isn't working and i have no idea why
+	#animation_player.get_animation("show_computer").track_insert_key(positionIndexShow, 0, camera_3d.position)
+	#animation_player.get_animation("show_computer").track_insert_key(positionIndexShow, 0.5, target)
+	
+	#animation_player.get_animation("return_from_computer").track_insert_key(positionIndexReturn, 0, target)
+	#animation_player.get_animation("return_from_computer").track_insert_key(positionIndexReturn, 0.5, camera_3d.position)
+	
+	#animation_player.get_animation("show_computer").track_insert_key(rotationIndexShow, 0, camera_3d.rotation)
+	#animation_player.get_animation("show_computer").track_insert_key(rotationIndexShow, 0.5, -camera_3d.global_rotation)
+	
+	#animation_player.get_animation("return_from_computer").track_insert_key(rotationIndexReturn, 0, -camera_3d.global_rotation)
+	#animation_player.get_animation("return_from_computer").track_insert_key(rotationIndexReturn, 0.5, camera_3d.rotation)
+	
+	visible = false
+	#animation_player.play("show_computer")
+	computer_camera.make_current()
 
 func _interact() -> bool:
+	if onComputer:
+		return false
 	if not interact_ray.is_colliding():
 		return false
 	if interact_ray.get_collider() is not Node3D:
@@ -38,6 +118,9 @@ func _interact() -> bool:
 		return false
 	if collider.interact is not Callable:
 		return false
+	if collider.name == "ComputerScreenCollider":
+		_show_computer(collider)
+		return true
 	collider.interact(self)
 	return true
 
@@ -47,6 +130,8 @@ func _process(_delta: float) -> void:
 			Dialogue.hide()
 
 func _physics_process(delta: float) -> void:
+	if onComputer:
+		return
 	var direction := Input.get_vector("fps_left", "fps_right", "fps_forward", "fps_backward")
 	if direction == Vector2.ZERO:
 		velocity.x = lerpf(velocity.x, 0, delta * friction)

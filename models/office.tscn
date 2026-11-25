@@ -9,7 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://cpk1wa3h1m1gp" path="res://cameras/game_camera.tscn" id="7_w3220"]
 [ext_resource type="MeshLibrary" uid="uid://csepd80b0ocw2" path="res://models/walls.glb" id="8_6kji4"]
 [ext_resource type="PackedScene" uid="uid://clm3okk0mjw38" path="res://vending/soda_machine.tscn" id="10_xx7st"]
+[ext_resource type="PackedScene" uid="uid://b1nys2se2yywj" path="res://computer/computer.tscn" id="11_ufmet"]
+[ext_resource type="Script" uid="uid://cbap2audnaov1" path="res://screen_glow.gd" id="12_osguj"]
 [ext_resource type="Texture2D" uid="uid://b7eadamb48ac4" path="res://white.png" id="12_ufmet"]
+[ext_resource type="Script" uid="uid://hckd4qbcod7b" path="res://computer/computer_screen_collider.gd" id="13_osguj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2p71"]
 albedo_texture = ExtResource("5_ufmet")
@@ -30,6 +33,18 @@ albedo_color = Color(1, 1, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eow3j"]
 albedo_color = Color(0.35, 0.35, 0.35, 1)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_w3220"]
+allow_unpress = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6kji4"]
+viewport_path = NodePath("GamesUI/Flappy/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pytmp"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7oggu"]
+size = Vector3(1, 1, 0.01)
 
 [node name="World" type="Node3D" unique_id=300754981]
 
@@ -1084,3 +1099,54 @@ metadata/_editor_floor_ = Vector3(0, 3, 0)
 
 [node name="SodaMachine" parent="." unique_id=665492204 instance=ExtResource("10_xx7st")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=797028856]
+scaling_3d_mode = 5
+anisotropic_filtering_level = 0
+canvas_item_default_texture_filter = 0
+physics_object_picking = true
+size = Vector2i(683, 512)
+
+[node name="Computer" parent="SubViewport" unique_id=1946148648 instance=ExtResource("11_ufmet")]
+
+[node name="CamerasTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="3" unique_id=89113343]
+button_group = SubResource("ButtonGroup_w3220")
+
+[node name="GamesTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="4" unique_id=615822567]
+button_group = SubResource("ButtonGroup_w3220")
+
+[node name="MailTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="5" unique_id=1237005857]
+button_group = SubResource("ButtonGroup_w3220")
+
+[node name="HorseTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="7" unique_id=1092353379]
+button_group = SubResource("ButtonGroup_w3220")
+
+[node name="Sprite2D" parent="SubViewport/Computer/GamesUI/Flappy" parent_id_path=PackedInt32Array(1946148648, 1133491391) index="0" unique_id=1162206074]
+texture = SubResource("ViewportTexture_6kji4")
+
+[node name="PCTexture" type="Sprite3D" parent="." unique_id=500779539]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -1.0264165, -1.8313687)
+flip_h = true
+pixel_size = 0.0007813
+texture = SubResource("ViewportTexture_pytmp")
+script = ExtResource("12_osguj")
+
+[node name="SpotLight3D" type="OmniLight3D" parent="PCTexture" unique_id=579524189]
+transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, -8.719894e-09, 0, -0.09974396)
+light_color = Color(0.86, 0.93700004, 1, 1)
+light_energy = 0.01
+omni_range = 0.75
+omni_attenuation = 3.0
+
+[node name="ComputerScreenCollider" type="Area3D" parent="." unique_id=680664353 node_paths=PackedStringArray("computer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0166457, -1.8165946)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("13_osguj")
+computer = NodePath("../SubViewport/Computer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ComputerScreenCollider" unique_id=850394764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.006033063, 0.0168463)
+shape = SubResource("BoxShape3D_7oggu")
+
+[editable path="SubViewport/Computer"]

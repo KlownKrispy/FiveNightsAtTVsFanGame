@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://da66ro7o5rup5" path="res://first_person_controller.gd" id="1_1ertm"]
 [ext_resource type="PackedScene" uid="uid://jh2nvepwaycl" path="res://models/office_day.tscn" id="1_1s5hn"]
 [ext_resource type="Script" uid="uid://cdxtgf40qyoyv" path="res://nights/day/day_level.gd" id="1_2nq6w"]
-[ext_resource type="Script" uid="uid://cl8tvd42qcyyd" path="res://interactable_scripts/computer_interact_box.gd" id="3_oogr8"]
 [ext_resource type="PackedScene" uid="uid://5qekm5ogakup" path="res://models/radio.glb" id="4_ov6oj"]
 [ext_resource type="PackedScene" uid="uid://ycat7fiwpspw" path="res://models/printer.glb" id="6_jvqor"]
 [ext_resource type="PackedScene" uid="uid://qf0fowfiqs8j" path="res://models/tv.glb" id="6_oxwrv"]
@@ -19,20 +18,107 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v2341"]
 
+[sub_resource type="Animation" id="Animation_m5png"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f25p1"]
+resource_name = "return_from_computer"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_2nq6w"]
+resource_name = "show_computer"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m5png"]
+_data = {
+&"RESET": SubResource("Animation_m5png"),
+&"return_from_computer": SubResource("Animation_f25p1"),
+&"show_computer": SubResource("Animation_2nq6w")
+}
+
 [sub_resource type="Environment" id="Environment_v2341"]
 background_energy_multiplier = 0.0
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_v2341"]
-size = Vector3(1.1809387, 1.0474243, 1.34729)
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tqooj"]
 radius = 1.1274414
 height = 3.3291016
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_2nq6w"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_f25p1"]
 viewport_path = NodePath("../OmniLight3D2/Sprite3D2/SubViewportMirror")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_m5png"]
@@ -75,8 +161,32 @@ current = true
 [node name="InteractRay" type="RayCast3D" parent="CharacterBody3D/Camera3D" unique_id=1249016950]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 target_position = Vector3(0, -4, 0)
-collision_mask = 2
+collision_mask = 6
 collide_with_areas = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody3D/Camera3D" unique_id=1746382747]
+root_motion_local = true
+libraries/ = SubResource("AnimationLibrary_m5png")
+
+[node name="ComputerCamera" type="Camera3D" parent="CharacterBody3D" unique_id=1133333052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.977, -1.463)
+top_level = true
+
+[node name="ComputerInteractRay" type="RayCast3D" parent="CharacterBody3D/ComputerCamera" unique_id=850211315]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -4, 0)
+collision_mask = 4
+collide_with_areas = true
+
+[node name="CenterContainer" type="CenterContainer" parent="CharacterBody3D" unique_id=1158558681]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Crosshair" type="TextureRect" parent="CharacterBody3D/CenterContainer" unique_id=865518951]
+layout_mode = 2
+texture = ExtResource("16_32ai0")
+expand_mode = 3
+stretch_mode = 3
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1287471978]
 environment = SubResource("Environment_v2341")
@@ -85,16 +195,6 @@ environment = SubResource("Environment_v2341")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0074911118, 2, -0.00392437)
 
 [node name="Interactables" type="Node" parent="." unique_id=2013560013]
-
-[node name="ComputerInteractBox" type="Area3D" parent="Interactables" unique_id=749889789]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
-collision_layer = 2
-collision_mask = 2
-script = ExtResource("3_oogr8")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/ComputerInteractBox" unique_id=1303078854]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20359802, -0.01675415, -0.009094238)
-shape = SubResource("BoxShape3D_v2341")
 
 [node name="Radio" parent="Interactables" unique_id=1482656227 instance=ExtResource("4_ov6oj")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.733205, -1.1503549, -2.1616254)
@@ -158,7 +258,7 @@ shape = SubResource("CapsuleShape3D_tqooj")
 
 [node name="DialogueBox" parent="." unique_id=819988699 instance=ExtResource("12_f25p1")]
 visible = false
-mirrorTexture = SubResource("ViewportTexture_2nq6w")
+mirrorTexture = SubResource("ViewportTexture_f25p1")
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=231816399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 1, 6.6125984)
@@ -201,16 +301,6 @@ script = ExtResource("16_fpk27")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="OmniLight3D2/RigidBody3D" unique_id=782606375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.566803, -0.077301025, 0.3310547)
 shape = SubResource("BoxShape3D_tqooj")
-
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1158558681]
-offset_right = 1920.0
-offset_bottom = 1080.0
-
-[node name="Crosshair" type="TextureRect" parent="CenterContainer" unique_id=865518951]
-layout_mode = 2
-texture = ExtResource("16_32ai0")
-expand_mode = 3
-stretch_mode = 3
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1288598595]
 

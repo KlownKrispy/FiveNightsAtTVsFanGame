@@ -20,11 +20,10 @@ func _ready() -> void:
 	Night.minute_passed.connect(_minute_passed)
 
 func _night_changed() -> void:
-	if Night.get_current_night().printerActive:
+	if Night.get_current_night().printerActive and not Night.is_daytime():
 		_workload = Night.get_current_night().printerWorkload
 	else:
 		_workload = 0
-		
 
 func _minute_passed() -> void:
 	if _errored:
@@ -37,6 +36,8 @@ func _minute_passed() -> void:
 
 func _begin_error_clock():
 	_errored = false
+	if Night.is_daytime():
+		return
 	var errorTime := randf_range(
 		Night.get_current_night().printerMinimumErrorTime,
 		Night.get_current_night().printerMaximumErrorTime
@@ -44,6 +45,8 @@ func _begin_error_clock():
 	error_timer.start(errorTime)
 
 func _on_error_resolved():
+	if Night.is_daytime():
+		return
 	_begin_error_clock()
 
 func _on_error_timer_timeout() -> void:

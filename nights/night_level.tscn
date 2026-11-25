@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://c2r2tappmuhxu" path="res://UI/ui.tscn" id="1_m48jy"]
 [ext_resource type="Script" uid="uid://skl0txeq5562" path="res://nights/night_level.gd" id="1_s8r6w"]
-[ext_resource type="PackedScene" uid="uid://b1nys2se2yywj" path="res://computer/computer.tscn" id="2_eguns"]
 [ext_resource type="Script" uid="uid://bs5xx8o2g86g8" path="res://player_camera.gd" id="3_n18wb"]
 [ext_resource type="PackedScene" uid="uid://c2jeab3ko47ue" path="res://models/office.tscn" id="4_i2u3b"]
 [ext_resource type="PackedScene" uid="uid://5qekm5ogakup" path="res://models/radio.glb" id="5_15qni"]
@@ -19,7 +18,6 @@
 [ext_resource type="Script" uid="uid://dytrxkhcbfpbw" path="res://enemies/tv/enemy_tv.gd" id="16_x77h2"]
 [ext_resource type="AudioStream" uid="uid://dg726xxq47x2n" path="res://enemies/concrete_walk.wav" id="17_dubys"]
 [ext_resource type="AudioStream" uid="uid://dp44d4ymdgua8" path="res://enemies/tv/tv_meow.wav" id="18_2x6xh"]
-[ext_resource type="Script" uid="uid://cbap2audnaov1" path="res://screen_glow.gd" id="19_k5glc"]
 
 [sub_resource type="Environment" id="Environment_v2341"]
 background_mode = 1
@@ -27,15 +25,6 @@ background_energy_multiplier = 0.0
 ambient_light_source = 2
 ambient_light_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 ambient_light_energy = 0.01
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_s8r6w"]
-allow_unpress = true
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_k8dar"]
-viewport_path = NodePath("GamesUI/Flappy/SubViewport")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_tqooj"]
-size = Vector3(1, 1, 0.01)
 
 [sub_resource type="Animation" id="Animation_e2o6t"]
 length = 0.001
@@ -894,9 +883,6 @@ _data = {
 &"move_4": SubResource("Animation_7knny")
 }
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_hb5m1"]
-viewport_path = NodePath("SubViewport")
-
 [node name="NightLevel" type="Node3D" unique_id=1193476600]
 script = ExtResource("1_s8r6w")
 
@@ -904,39 +890,6 @@ script = ExtResource("1_s8r6w")
 environment = SubResource("Environment_v2341")
 
 [node name="UI" parent="." unique_id=2022876943 instance=ExtResource("1_m48jy")]
-
-[node name="SubViewport" type="SubViewport" parent="." unique_id=1332587724]
-scaling_3d_mode = 5
-anisotropic_filtering_level = 0
-canvas_item_default_texture_filter = 0
-physics_object_picking = true
-size = Vector2i(683, 512)
-
-[node name="Computer" parent="SubViewport" unique_id=1946148648 instance=ExtResource("2_eguns")]
-
-[node name="CamerasTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="3" unique_id=89113343]
-button_group = SubResource("ButtonGroup_s8r6w")
-
-[node name="GamesTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="4" unique_id=615822567]
-button_group = SubResource("ButtonGroup_s8r6w")
-
-[node name="MailTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="5" unique_id=1237005857]
-button_group = SubResource("ButtonGroup_s8r6w")
-
-[node name="HorseTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="7" unique_id=1092353379]
-button_group = SubResource("ButtonGroup_s8r6w")
-
-[node name="Sprite2D" parent="SubViewport/Computer/GamesUI/Flappy" parent_id_path=PackedInt32Array(1946148648, 1133491391) index="0" unique_id=1162206074]
-texture = SubResource("ViewportTexture_k8dar")
-
-[node name="ComputerScreenCollider" type="Area3D" parent="SubViewport/Computer" unique_id=1669292061]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9833543, -1.8165946)
-collision_layer = 4
-collision_mask = 4
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/Computer/ComputerScreenCollider" unique_id=1652638677]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.006033063, 0.0168463)
-shape = SubResource("BoxShape3D_tqooj")
 
 [node name="PlayerCamera" type="Camera3D" parent="." unique_id=1599950133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -959,7 +912,7 @@ collision_mask = 2
 collide_with_areas = true
 
 [node name="Office" parent="." unique_id=300754981 instance=ExtResource("4_i2u3b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0028089285, 3.0030186, 0.009365201)
 
 [node name="Enemies" type="Node" parent="." unique_id=1856473854]
 
@@ -1068,23 +1021,7 @@ visible = false
 transform = Transform3D(-4.371139e-08, 0.8660254, -0.49999997, 0, 0.49999997, 0.8660254, 1, 3.7855173e-08, -2.1855692e-08, 0, 18, 0)
 visible = false
 
-[node name="PCTexture" type="Sprite3D" parent="." unique_id=1088882923]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.9735835, -1.8313687)
-flip_h = true
-pixel_size = 0.0007813
-texture = SubResource("ViewportTexture_hb5m1")
-script = ExtResource("19_k5glc")
-
-[node name="SpotLight3D" type="OmniLight3D" parent="PCTexture" unique_id=162571142]
-transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, -8.719894e-09, 0, -0.09974396)
-light_color = Color(0.86, 0.93700004, 1, 1)
-light_energy = 0.01
-omni_range = 0.75
-omni_attenuation = 3.0
-
 [connection signal="animation_finished" from="PlayerCamera/CameraAnimator" to="PlayerCamera" method="_on_camera_animator_animation_finished"]
 [connection signal="timeout" from="Enemies/Radio/MoveTimer" to="Enemies/Radio" method="_on_move_timer_timeout"]
 [connection signal="timeout" from="Enemies/Printer/ErrorTimer" to="Enemies/Printer" method="_on_error_timer_timeout"]
 [connection signal="timeout" from="Enemies/TV/MoveTimer" to="Enemies/TV" method="_on_move_timer_timeout"]
-
-[editable path="SubViewport/Computer"]

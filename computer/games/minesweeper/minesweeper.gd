@@ -66,7 +66,6 @@ func _on_hard_button_pressed() -> void:
 	difficulty = Difficulty.HARD
 	generate()
 
-
 func _on_minesweeper_tiles_game_lost() -> void:
 	_change_game_visiblity(false)
 
