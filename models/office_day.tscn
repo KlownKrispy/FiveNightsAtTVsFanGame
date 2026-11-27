@@ -18,11 +18,35 @@ viewport_path = NodePath("SubViewport")
 
 [node name="OfficeDay" unique_id=300754981 instance=ExtResource("1_0j0d2")]
 
-[node name="SpotLight3D" parent="GameCameraViewport/BreakRoomCamera" parent_id_path=PackedInt32Array(999099088) index="0" unique_id=931690457]
+[node name="StorageCamera" parent="GameCameraViewport" parent_id_path=PackedInt32Array(1120693687) index="0" unique_id=2111484833]
+transform = Transform3D(-0.7071068, -0.35355338, 0.61237246, 0, 0.8660254, 0.50000006, -0.7071068, 0.35355338, -0.61237246, 15.5, 3, -4.5)
+
+[node name="BreakRoomDoorCamera" parent="GameCameraViewport" parent_id_path=PackedInt32Array(1120693687) index="1" unique_id=936706056]
+transform = Transform3D(1, 1.06785345e-08, -2.78283e-08, -5.167009e-10, 0.9396926, 0.34202015, 2.9802322e-08, -0.34202015, 0.9396926, -5, 3, 16.868)
+
+[node name="CorridorCamera" parent="GameCameraViewport" parent_id_path=PackedInt32Array(1120693687) index="2" unique_id=229910312]
+transform = Transform3D(0.30353907, -0.37514043, 0.87586176, 0.009789156, 0.92041135, 0.39082894, -0.9527687, -0.110057905, 0.2830531, 9.5, 3, 4.5)
+
+[node name="BreakRoomCamera" parent="GameCameraViewport" parent_id_path=PackedInt32Array(1120693687) index="3" unique_id=999099088]
+transform = Transform3D(-0.7071068, -0.18301271, 0.6830127, 0, 0.9659259, 0.25881907, -0.7071068, 0.18301271, -0.6830127, 9.5, 2.8687925, 5.5)
+
+[node name="SpotLight3D" parent="GameCameraViewport/BreakRoomCamera" index="0" unique_id=931690457]
 visible = false
 
-[node name="SpotLight3D" parent="GameCameraViewport/CubicleCamera" parent_id_path=PackedInt32Array(460725790) index="1" unique_id=1862472060]
+[node name="PrinterCamera" parent="GameCameraViewport" parent_id_path=PackedInt32Array(1120693687) index="4" unique_id=1872522514]
+transform = Transform3D(-0.7071068, 0.35355338, -0.61237246, 0, 0.8660254, 0.50000006, 0.7071068, 0.35355338, -0.61237246, -17.5, 3, -10.5)
+
+[node name="ExitCamera" parent="GameCameraViewport" parent_id_path=PackedInt32Array(1120693687) index="5" unique_id=1453975290]
+transform = Transform3D(-0.70710677, -0.18301272, 0.6830127, 0, 0.9659259, 0.25881904, -0.7071068, 0.18301271, -0.68301266, -18.5, 3, 1.5)
+
+[node name="CubicleCamera" parent="GameCameraViewport" parent_id_path=PackedInt32Array(1120693687) index="6" unique_id=460725790]
+transform = Transform3D(0.7071068, 0.35355338, -0.61237246, 0, 0.8660254, 0.50000006, 0.7071068, -0.35355338, 0.61237246, -9.5, 3, 0.5)
+
+[node name="SpotLight3D" parent="GameCameraViewport/CubicleCamera" index="1" unique_id=1862472060]
 visible = false
+
+[node name="BossCamera" parent="GameCameraViewport" parent_id_path=PackedInt32Array(1120693687) index="7" unique_id=1013579369]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, -10, 3, -7.5)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="EtcCubicles/cubicle22/Table" parent_id_path=PackedInt32Array(1609233192) index="7" unique_id=1797365413]
 

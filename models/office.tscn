@@ -34,10 +34,10 @@ albedo_color = Color(1, 1, 0, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eow3j"]
 albedo_color = Color(0.35, 0.35, 0.35, 1)
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_w3220"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_osguj"]
 allow_unpress = true
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_6kji4"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_w3220"]
 viewport_path = NodePath("GamesUI/Flappy/SubViewport")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_pytmp"]
@@ -77,15 +77,15 @@ material = ExtResource("4_y48ni")
 size = Vector2i(910, 512)
 
 [node name="StorageCamera" parent="GameCameraViewport" unique_id=2111484833 instance=ExtResource("7_w3220")]
-transform = Transform3D(-0.70710677, -0.3535534, 0.6123724, 0, 0.8660255, 0.5, -0.70710677, 0.3535534, -0.6123724, 15.5, 4, -4.5)
+transform = Transform3D(-0.7071068, -0.35355338, 0.61237246, 0, 0.8660254, 0.50000006, -0.7071068, 0.35355338, -0.61237246, 15.5, 4, -4.5)
 fov = 37.849285
 
 [node name="BreakRoomDoorCamera" parent="GameCameraViewport" unique_id=936706056 instance=ExtResource("7_w3220")]
-transform = Transform3D(1, 7.450581e-09, -1.4901161e-08, -5.167009e-10, 0.9396926, 0.34202015, 2.9802322e-08, -0.34202015, 0.93969256, -5, 4, 16.868)
+transform = Transform3D(1, 1.06785345e-08, -2.78283e-08, -5.167009e-10, 0.9396926, 0.34202015, 2.9802322e-08, -0.34202015, 0.9396926, -5, 4, 16.868)
 fov = 37.849285
 
 [node name="CorridorCamera" parent="GameCameraViewport" unique_id=229910312 instance=ExtResource("7_w3220")]
-transform = Transform3D(0.30353904, -0.3751405, 0.8758619, 0.009789155, 0.92041147, 0.39082903, -0.9527686, -0.110057935, 0.28305307, 9.5, 4, 4.5)
+transform = Transform3D(0.30353907, -0.37514043, 0.87586176, 0.009789156, 0.92041135, 0.39082894, -0.9527687, -0.110057905, 0.2830531, 9.5, 4, 4.5)
 fov = 37.849285
 
 [node name="BreakRoomCamera" parent="GameCameraViewport" unique_id=999099088 instance=ExtResource("7_w3220")]
@@ -103,7 +103,7 @@ transform = Transform3D(-0.7071068, 0.35355338, -0.61237246, 0, 0.8660254, 0.500
 fov = 37.849285
 
 [node name="ExitCamera" parent="GameCameraViewport" unique_id=1453975290 instance=ExtResource("7_w3220")]
-transform = Transform3D(-0.70710677, -0.18301271, 0.6830127, 0, 0.9659258, 0.25881904, -0.7071068, 0.1830127, -0.68301266, -18.5, 4, 1.5)
+transform = Transform3D(-0.70710677, -0.18301272, 0.6830127, 0, 0.9659259, 0.25881904, -0.7071068, 0.18301271, -0.68301266, -18.5, 4, 1.5)
 fov = 37.849285
 
 [node name="CubicleCamera" parent="GameCameraViewport" unique_id=460725790 instance=ExtResource("7_w3220")]
@@ -1110,19 +1110,19 @@ size = Vector2i(683, 512)
 [node name="Computer" parent="SubViewport" unique_id=1946148648 instance=ExtResource("11_ufmet")]
 
 [node name="CamerasTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="3" unique_id=89113343]
-button_group = SubResource("ButtonGroup_w3220")
+button_group = SubResource("ButtonGroup_osguj")
 
 [node name="GamesTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="4" unique_id=615822567]
-button_group = SubResource("ButtonGroup_w3220")
+button_group = SubResource("ButtonGroup_osguj")
 
 [node name="MailTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="5" unique_id=1237005857]
-button_group = SubResource("ButtonGroup_w3220")
+button_group = SubResource("ButtonGroup_osguj")
 
 [node name="HorseTab" parent="SubViewport/Computer/UI" parent_id_path=PackedInt32Array(1946148648, 1762670608) index="7" unique_id=1092353379]
-button_group = SubResource("ButtonGroup_w3220")
+button_group = SubResource("ButtonGroup_osguj")
 
 [node name="Sprite2D" parent="SubViewport/Computer/GamesUI/Flappy" parent_id_path=PackedInt32Array(1946148648, 1133491391) index="0" unique_id=1162206074]
-texture = SubResource("ViewportTexture_6kji4")
+texture = SubResource("ViewportTexture_w3220")
 
 [node name="PCTexture" type="Sprite3D" parent="." unique_id=500779539]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -1.0264165, -1.8313687)

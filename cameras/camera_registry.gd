@@ -22,7 +22,7 @@ func change_monitor_camera(id: String) -> void:
 	var cam := get_camera(id)
 	if monitor.texture is not ViewportTexture:
 		monitor.texture = ViewportTexture.new()
-	monitor.texture.viewport_path = cam.get_parent().get_path()
+	monitor.texture.viewport_path = cam.get_viewport().get_path()
 	cam.make_current()
 	activeCamera = id
 
