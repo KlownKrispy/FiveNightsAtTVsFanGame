@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EmailContents" format=3 uid="uid://bw3s5us4ymo0t"]
+
+[ext_resource type="Script" uid="uid://nqcoxh6fm1o6" path="res://computer/emails/email_contents.gd" id="1_lee6g"]
+
+[resource]
+script = ExtResource("1_lee6g")
+metadata/_custom_type_script = "uid://nqcoxh6fm1o6"

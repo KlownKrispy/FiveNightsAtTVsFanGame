@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EmailContents" format=3 uid="uid://dwe7u1kl31nad"]
+
+[ext_resource type="Script" uid="uid://nqcoxh6fm1o6" path="res://computer/emails/email_contents.gd" id="1_2yuqg"]
+
+[resource]
+script = ExtResource("1_2yuqg")
+subject = "Tutorial Template"
+sender = "Boss Man <bossman52@fna.tv>"
+receiver = "May Happ <happ.may+0@fna.tv>"
+body = "Hello,
+
+erm what the scallop
+
+Signed,
+Boss Guy I Don't Know If He Has An Actual Name"
+metadata/_custom_type_script = "uid://nqcoxh6fm1o6"

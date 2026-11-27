@@ -31,6 +31,8 @@ signal tv_moved(oldCamIDs: Array[String], newCamIDs: Array[String])
 signal on_tv_cheese_state_changed(cheesed: bool)
 signal on_radio_cheese_state_changed(cheesed: bool)
 signal on_internet_cheese_state_changed(cheesed: bool)
+
+signal on_add_mail(contents: EmailContents)
 @warning_ignore_restore("unused_signal")
 
 var showUIButtons := true

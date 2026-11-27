@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cypvaakku33ko"]
+
+[ext_resource type="Theme" uid="uid://c8jtowcipcue5" path="res://computer/ui_assets/mail_entry_button.tres" id="1_2m2bl"]
+[ext_resource type="ButtonGroup" uid="uid://yufaekqb2c0m" path="res://computer/emails/mail_button_group.tres" id="2_mqaap"]
+[ext_resource type="Script" uid="uid://c7picf73ei1ar" path="res://computer/mail_button.gd" id="3_7bq88"]
+
+[node name="MailButton" type="Button" unique_id=1330262961]
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+theme = ExtResource("1_2m2bl")
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("2_mqaap")
+text = "Spoingus"
+alignment = 0
+script = ExtResource("3_7bq88")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
