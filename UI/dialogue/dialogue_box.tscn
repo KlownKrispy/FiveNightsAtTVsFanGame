@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cs5yd7kkpe4qu" path="res://UI/dialogue/dialogue_box.gd" id="1_a48kx"]
 [ext_resource type="Theme" uid="uid://bcay3yimd1jjd" path="res://UI/dialogue/dialogue_main_style.tres" id="1_bos6u"]
 [ext_resource type="Texture2D" uid="uid://b5psynkn0ub5l" path="res://curiosities/besef.png" id="1_j20wu"]
+[ext_resource type="Theme" uid="uid://orxtxktmkx20" path="res://UI/dialogue/dialogue_text_theme.tres" id="1_yl1e1"]
 [ext_resource type="Shader" uid="uid://chifq81gjtsp1" path="res://computer/cameras/white_noise.gdshader" id="4_a0is1"]
 [ext_resource type="Texture2D" uid="uid://b7eadamb48ac4" path="res://white.png" id="5_yfrlg"]
 [ext_resource type="AudioStream" uid="uid://bhcakky3fgo5" path="res://computer/sfx/thegreen.wav" id="6_yfrlg"]
@@ -64,6 +65,7 @@ offset_top = 640.0
 offset_bottom = 640.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_yl1e1")
 script = ExtResource("1_a48kx")
 
 [node name="PanelContainer" type="Panel" parent="." unique_id=1457382429]
@@ -107,6 +109,7 @@ size_flags_horizontal = 3
 
 [node name="CharacterName" type="RichTextLabel" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=65491584]
 layout_mode = 2
+theme = ExtResource("1_yl1e1")
 theme_override_font_sizes/normal_font_size = 64
 theme_override_font_sizes/bold_font_size = 64
 theme_override_font_sizes/bold_italics_font_size = 64
@@ -122,11 +125,12 @@ theme_override_styles/separator = SubResource("StyleBoxLine_a48kx")
 
 [node name="Dialogue" type="RichTextLabel" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1572827478]
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 32
+theme = ExtResource("1_yl1e1")
+theme_override_font_sizes/normal_font_size = 64
 theme_override_font_sizes/bold_font_size = 64
-theme_override_font_sizes/bold_italics_font_size = 32
-theme_override_font_sizes/italics_font_size = 32
-theme_override_font_sizes/mono_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 64
+theme_override_font_sizes/italics_font_size = 64
+theme_override_font_sizes/mono_font_size = 64
 bbcode_enabled = true
 text = "Besef besef besef [b]BESEF[/b] besef besef. Besef besef besef besef. Besef. Besef besef [b]BESEF[/b] besef. Besef besef. Besef, besef besef besef, besef besef. [b]Bes[/b]ef. Besef besef. Besef besef besef besef besef besef besef besef besef besef besef besef besef besef besef."
 fit_content = true

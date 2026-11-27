@@ -2,3 +2,4 @@ stone wall 4.png: part of https://opengameart.org/content/wall-grass-rock-stone-
 slick_arrow-arrow.png: https://opengameart.org/content/simple-light-graysacle-cursors-16x16
 hard_drive.mp3: https://opengameart.org/content/electronic-device-loop
 cannon_miss.ogg: https://opengameart.org/content/ocean-splash
+gnsh-bitmapfont/*: https://opengameart.org/content/bitmap-font-0 converted to TTF using https://yellowafterlife.itch.io/pixelfont

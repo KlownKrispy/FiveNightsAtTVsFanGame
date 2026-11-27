@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://orxtxktmkx20"]
+
+[ext_resource type="FontFile" uid="uid://bxbead6x187cy" path="res://cc0_assets/gnsh-bitmapfont/GNSH Bitmap Font.ttf" id="1_57t5r"]
+
+[resource]
+default_font = ExtResource("1_57t5r")
+RichTextLabel/fonts/bold_font = ExtResource("1_57t5r")
+RichTextLabel/fonts/bold_italics_font = ExtResource("1_57t5r")
+RichTextLabel/fonts/italics_font = ExtResource("1_57t5r")
+RichTextLabel/fonts/mono_font = ExtResource("1_57t5r")
+RichTextLabel/fonts/normal_font = ExtResource("1_57t5r")
