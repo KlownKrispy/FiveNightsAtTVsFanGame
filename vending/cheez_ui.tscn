@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://b0smasbk75qh" path="res://vending/cheez_button.gdshader" id="1_b1ob4"]
 [ext_resource type="Script" uid="uid://bjv1134v3070o" path="res://vending/cheez_ui.gd" id="1_xwcsf"]
+[ext_resource type="FontFile" uid="uid://bxbead6x187cy" path="res://cc0_assets/gnsh-bitmapfont/GNSH Bitmap Font.ttf" id="2_lnjfj"]
 [ext_resource type="Texture2D" uid="uid://c625ibcahc6tp" path="res://UI/dialogue/character_portraits/radio.png" id="2_xwcsf"]
 [ext_resource type="Texture2D" uid="uid://bvoarruwv04cj" path="res://UI/dialogue/character_portraits/tv.png" id="3_lnjfj"]
 [ext_resource type="Texture2D" uid="uid://dw17urp6662iu" path="res://UI/dialogue/character_portraits/internet.png" id="4_jvl5u"]
@@ -50,6 +51,8 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1027791893]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_lnjfj")
+theme_override_font_sizes/font_size = 32
 text = "Get Cheezed!"
 horizontal_alignment = 1
 

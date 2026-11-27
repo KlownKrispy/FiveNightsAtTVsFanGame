@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://xpbk8nm6g7ci" path="res://UI/buttons/hover_button.gd" id="2_27fn8"]
 [ext_resource type="Script" uid="uid://c1k5glr7mogxb" path="res://UI/coins_panel.gd" id="4_3sbvi"]
 [ext_resource type="Texture2D" uid="uid://js8km225reqk" path="res://computer/ui_assets/tvos.png" id="5_nm1m0"]
+[ext_resource type="FontFile" uid="uid://bxbead6x187cy" path="res://cc0_assets/gnsh-bitmapfont/GNSH Bitmap Font.ttf" id="6_nm1m0"]
 
 [node name="UI" type="Control" unique_id=2022876943]
 layout_mode = 3
@@ -76,9 +77,10 @@ texture = ExtResource("5_nm1m0")
 layout_mode = 0
 offset_left = 192.0
 offset_top = 14.0
-offset_right = 232.0
-offset_bottom = 102.0
-theme_override_font_sizes/font_size = 64
+offset_right = 240.0
+offset_bottom = 142.0
+theme_override_fonts/font = ExtResource("6_nm1m0")
+theme_override_font_sizes/font_size = 96
 text = "0"
 
 [connection signal="mouse_entered" from="LeftButton" to="LeftButton" method="_on_mouse_entered"]

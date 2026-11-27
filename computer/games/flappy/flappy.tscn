@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://ceqcio6rg6oxw" path="res://computer/games/flappy/cloud.gd" id="4_pxr3o"]
 [ext_resource type="Texture2D" uid="uid://c0gbd16vgaurc" path="res://computer/games/flappy/flappy.png" id="5_3px31"]
 [ext_resource type="Script" uid="uid://bsya7t0ysm0vs" path="res://computer/games/flappy/pipes.gd" id="5_gjv5j"]
+[ext_resource type="FontFile" uid="uid://bxbead6x187cy" path="res://cc0_assets/gnsh-bitmapfont/GNSH Bitmap Font.ttf" id="9_e2vsb"]
 [ext_resource type="Texture2D" uid="uid://bv46c2o1seh2k" path="res://computer/ui_assets/window.png" id="9_ivtlk"]
 [ext_resource type="Theme" uid="uid://buyfdbvctdoyp" path="res://computer/ui_assets/cameras_button.tres" id="10_ie7wx"]
 [ext_resource type="AudioStream" uid="uid://d4kqq1f2g2lxb" path="res://computer/sfx/bit2.wav" id="11_fyf8g"]
@@ -175,6 +176,8 @@ offset_top = 45.0
 offset_right = 198.0
 offset_bottom = 68.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.47843137)
+theme_override_fonts/font = ExtResource("9_e2vsb")
+theme_override_font_sizes/font_size = 32
 text = "You passed 0 pipes!"
 
 [node name="GameOverWindow" type="NinePatchRect" parent="." unique_id=303808661]
@@ -191,13 +194,17 @@ patch_margin_right = 4
 patch_margin_bottom = 4
 axis_stretch_horizontal = 1
 
-[node name="Label" type="Label" parent="GameOverWindow" unique_id=1951156607]
+[node name="CenterContainer" type="CenterContainer" parent="GameOverWindow" unique_id=1112921587]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 34.0
-offset_right = 121.0
-offset_bottom = 57.0
+offset_top = 21.5
+offset_right = 179.0
+offset_bottom = 71.5
+
+[node name="Label" type="Label" parent="GameOverWindow/CenterContainer" unique_id=1951156607]
+layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.47843137)
+theme_override_fonts/font = ExtResource("9_e2vsb")
+theme_override_font_sizes/font_size = 32
 text = "It's done!"
 
 [node name="QuitButton" type="Button" parent="GameOverWindow" unique_id=1723668443]
@@ -207,6 +214,8 @@ offset_top = 71.5
 offset_right = 171.0
 offset_bottom = 96.5
 theme = ExtResource("10_ie7wx")
+theme_override_fonts/font = ExtResource("9_e2vsb")
+theme_override_font_sizes/font_size = 24
 text = "Give up"
 
 [node name="ReplayButton" type="Button" parent="GameOverWindow" unique_id=556192777]
@@ -216,6 +225,8 @@ offset_top = 71.5
 offset_right = 55.5
 offset_bottom = 96.5
 theme = ExtResource("10_ie7wx")
+theme_override_fonts/font = ExtResource("9_e2vsb")
+theme_override_font_sizes/font_size = 24
 text = "More"
 
 [node name="ScoreSound" type="AudioStreamPlayer" parent="." unique_id=586905784]

@@ -11,6 +11,7 @@
 [ext_resource type="ButtonGroup" uid="uid://cfp6vw4weje70" path="res://computer/cameras_buttongroup.tres" id="7_5m2iq"]
 [ext_resource type="Texture2D" uid="uid://ct2w81j8ygks7" path="res://computer/cameras/circle.png" id="7_o63y0"]
 [ext_resource type="Script" uid="uid://jjma0qqysqqw" path="res://computer/cameras/printer_minigame.gd" id="9_hoehb"]
+[ext_resource type="FontFile" uid="uid://bxbead6x187cy" path="res://cc0_assets/gnsh-bitmapfont/GNSH Bitmap Font.ttf" id="12_od8kd"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_iiass"]
 viewport_path = NodePath("TMP")
@@ -140,6 +141,8 @@ offset_top = 55.0
 offset_right = 76.0
 offset_bottom = 86.0
 theme = ExtResource("6_0te0h")
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = ExtResource("7_5m2iq")
 text = "Printer"
@@ -151,6 +154,8 @@ offset_top = 86.0
 offset_right = 222.0
 offset_bottom = 117.0
 theme = ExtResource("6_0te0h")
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = ExtResource("7_5m2iq")
 text = "Boss"
@@ -162,6 +167,8 @@ offset_top = 162.0
 offset_right = 94.0
 offset_bottom = 193.0
 theme = ExtResource("6_0te0h")
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = ExtResource("7_5m2iq")
 text = "Exit"
@@ -173,6 +180,8 @@ offset_top = 162.0
 offset_right = 222.0
 offset_bottom = 193.0
 theme = ExtResource("6_0te0h")
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = ExtResource("7_5m2iq")
 text = "Cubicle"
@@ -184,6 +193,8 @@ offset_top = 162.0
 offset_right = 389.0
 offset_bottom = 193.0
 theme = ExtResource("6_0te0h")
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = ExtResource("7_5m2iq")
 text = "Storage"
@@ -195,6 +206,8 @@ offset_top = 256.0
 offset_right = 316.0
 offset_bottom = 287.0
 theme = ExtResource("6_0te0h")
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = ExtResource("7_5m2iq")
 text = "Corridor"
@@ -206,6 +219,8 @@ offset_top = 314.0
 offset_right = 321.0
 offset_bottom = 345.0
 theme = ExtResource("6_0te0h")
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = ExtResource("7_5m2iq")
 text = "Break"
@@ -217,6 +232,8 @@ offset_top = 364.0
 offset_right = 256.0
 offset_bottom = 395.0
 theme = ExtResource("6_0te0h")
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_group = ExtResource("7_5m2iq")
 text = "Break Door"
@@ -237,6 +254,8 @@ offset_left = 58.0
 offset_top = 769.0
 offset_right = 122.0
 offset_bottom = 833.0
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 flat = true
 
 [node name="WindProgress" type="TextureProgressBar" parent="StorageMinigame/WindButton" unique_id=426134681]
@@ -260,12 +279,13 @@ offset_bottom = 40.0
 script = ExtResource("9_hoehb")
 
 [node name="StatusLabel" type="Label" parent="PrinterMinigame" unique_id=755532422]
-visible = false
 layout_mode = 0
 offset_left = 58.0
 offset_top = 287.0
 offset_right = 134.0
 offset_bottom = 310.0
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 32
 text = "All is well!"
 
 [node name="InkButton" type="Button" parent="PrinterMinigame" unique_id=1158663030]
@@ -275,6 +295,8 @@ offset_left = 40.0
 offset_top = 314.0
 offset_right = 130.0
 offset_bottom = 345.0
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 text = "Refill Ink"
 
 [node name="PaperButton" type="Button" parent="PrinterMinigame" unique_id=78998708]
@@ -284,6 +306,8 @@ offset_left = 40.0
 offset_top = 314.0
 offset_right = 151.0
 offset_bottom = 345.0
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 text = "Gather Paper"
 
 [node name="FoodButton" type="Button" parent="PrinterMinigame" unique_id=226993153]
@@ -293,6 +317,8 @@ offset_left = 40.0
 offset_top = 314.0
 offset_right = 144.0
 offset_bottom = 345.0
+theme_override_fonts/font = ExtResource("12_od8kd")
+theme_override_font_sizes/font_size = 24
 text = "Gather Food"
 
 [connection signal="pressed" from="CamerasExitButton" to="." method="_on_cameras_exit_button_pressed"]

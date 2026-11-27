@@ -60,7 +60,6 @@ func _process(_delta: float) -> void:
 	if interact_ray.is_colliding():
 		var object := interact_ray.get_collider()
 		# TODO
-		print(object)
 		if not Input.is_action_just_pressed("interact"):
 			return
 		if object.name == "Computer":
