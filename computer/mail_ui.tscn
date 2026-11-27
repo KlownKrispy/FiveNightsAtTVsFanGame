@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dbfu2i2xe53cb"]
+
+[ext_resource type="Script" uid="uid://b4cb68jxh8c05" path="res://computer/mail_ui.gd" id="1_xf644"]
+[ext_resource type="Texture2D" uid="uid://bv46c2o1seh2k" path="res://computer/ui_assets/window.png" id="2_k6hog"]
+[ext_resource type="Texture2D" uid="uid://c0gaan5mjkgyv" path="res://computer/ui_assets/exit.png" id="3_6stmp"]
+
+[node name="MailUI" type="Control" unique_id=1338138186]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_xf644")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=2066382750]
+layout_mode = 0
+offset_right = 341.5
+offset_bottom = 240.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_k6hog")
+patch_margin_left = 4
+patch_margin_top = 16
+patch_margin_right = 4
+patch_margin_bottom = 4
+axis_stretch_horizontal = 1
+
+[node name="MailExitButton" type="TextureButton" parent="." unique_id=618150390]
+layout_mode = 0
+offset_left = 666.0
+offset_top = 2.0
+offset_right = 681.0
+offset_bottom = 17.0
+texture_normal = ExtResource("3_6stmp")
+stretch_mode = 0
+
+[connection signal="pressed" from="MailExitButton" to="." method="_on_mail_exit_button_pressed"]
