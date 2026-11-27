@@ -61,17 +61,17 @@ func _ready() -> void:
 	_minuteTimer.one_shot = true
 	add_child(_minuteTimer)
 	_minuteTimer.timeout.connect(_on_minute_timer_timeout)
-	EventBus.computer_empty.connect(_on_computer_empty)
-	EventBus.computer_low.connect(_on_computer_low)
-	EventBus.computer_error_silence.connect(_on_computer_fullish)
+	EventBus.internet_empty.connect(_on_internet_empty)
+	EventBus.internet_low.connect(_on_internet_low)
+	EventBus.internet_error_silence.connect(_on_internet_fullish)
 	start_night()
 
 var _activeTimeDilation := 1.0
-func _on_computer_empty() -> void:
+func _on_internet_empty() -> void:
 	_activeTimeDilation = get_current_night().internetEmptyTimeDilation
-func _on_computer_low() -> void:
+func _on_internet_low() -> void:
 	_activeTimeDilation = get_current_night().internetNormalTimeDilation
-func _on_computer_fullish() -> void:
+func _on_internet_fullish() -> void:
 	_activeTimeDilation = get_current_night().internetBonusTimeDilation
 
 func get_time_dilation() -> float:

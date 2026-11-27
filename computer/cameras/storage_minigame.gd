@@ -3,11 +3,11 @@ extends Control
 
 var _winding = false
 var maxWind: float:
-	get: return Night.get_current_night().computerMaxWindSeconds
+	get: return Night.get_current_night().internetMaxWindSeconds
 var windGracePeriod: float:
-	get: return Night.get_current_night().computerWindGracePeriod
+	get: return Night.get_current_night().internetWindGracePeriod
 var windPerSecond: float:
-	get: return Night.get_current_night().computerWindPerSecond
+	get: return Night.get_current_night().internetWindPerSecond
 
 @onready var windAmount: float = maxWind
 @onready var wind_grace_timer: Timer = $WindGraceTimer
@@ -41,15 +41,15 @@ func _process(delta: float) -> void:
 		#	wind_grace_timer.start(windGracePeriod)
 	wind_progress.value = windAmount
 	if oldWind >= 0.66 * maxWind and windAmount < 0.66 * maxWind:
-		EventBus.computer_low.emit()
+		EventBus.internet_low.emit()
 	if oldWind >= 0.33 * maxWind and windAmount < 0.33 * maxWind:
-		EventBus.computer_empty.emit()
+		EventBus.internet_empty.emit()
 	if oldWind < 0.66 * maxWind and windAmount >= 0.66 * maxWind:
-		EventBus.computer_error_silence.emit()
+		EventBus.internet_error_silence.emit()
 
 func _night_changed():
-	if Night.get_current_night().computerActive:
-		windAmount = Night.get_current_night().computerInitialWindAmount
+	if Night.get_current_night().internetActive:
+		windAmount = Night.get_current_night().internetInitialWindAmount
 		wind_progress.max_value = maxWind
 		process_mode = Node.PROCESS_MODE_INHERIT
 	else:

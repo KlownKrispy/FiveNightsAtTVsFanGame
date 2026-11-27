@@ -77,18 +77,18 @@ var tvMoveChance: float:
 		return tvWorktimeMoveChance
 #endregion TV
 
-#region Computer
-@export_group("Computer", "computer")
-@export var computerActive: bool = true
-@export var computerMaxWindSeconds: float = 60.0
-@export var computerInitialWindAmount: float = 60.0
-@export var computerWindGracePeriod: float = 0.0
-@export var computerWindPerSecond: float = 10.0
+#region Internet
+@export_group("Internet", "internet")
+@export var internetActive: bool = true
+@export var internetMaxWindSeconds: float = 60.0
+@export var internetInitialWindAmount: float = 60.0
+@export var internetWindGracePeriod: float = 0.0
+@export var internetWindPerSecond: float = 10.0
 @export var internetCheeseTime := 120.0
 @export var internetEmptyTimeDilation := 2.0
 @export var internetNormalTimeDilation := 1.0
 @export var internetBonusTimeDilation := 1.0 / 1.5
-#endregion Computer
+#endregion Internet
 
 #region Printer
 @export_group("Printer", "printer")
