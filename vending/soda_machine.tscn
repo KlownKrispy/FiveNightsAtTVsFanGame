@@ -187,7 +187,7 @@ stream = ExtResource("3_it1h6")
 [node name="ClickNoise" type="AudioStreamPlayer" parent="CheezButton" unique_id=1193233989]
 stream = ExtResource("4_524hp")
 
-[node name="SoderButton3" type="CSGBox3D" parent="." unique_id=1241735065]
+[node name="InvestmentButton" type="CSGBox3D" parent="." unique_id=1241735065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.49, 2, -0.053)
 use_collision = true
 collision_layer = 2
@@ -196,18 +196,20 @@ size = Vector3(0.15698242, 0.27093506, 1)
 material = SubResource("StandardMaterial3D_47i62")
 script = ExtResource("2_6vfym")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="SoderButton3" unique_id=534448484]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InvestmentButton" unique_id=534448484]
 libraries/ = SubResource("AnimationLibrary_f2mv6")
 
-[node name="ErrorNoise" type="AudioStreamPlayer" parent="SoderButton3" unique_id=244537202]
+[node name="ErrorNoise" type="AudioStreamPlayer" parent="InvestmentButton" unique_id=244537202]
 stream = ExtResource("3_it1h6")
 
-[node name="ClickNoise" type="AudioStreamPlayer" parent="SoderButton3" unique_id=1663534808]
+[node name="ClickNoise" type="AudioStreamPlayer" parent="InvestmentButton" unique_id=1663534808]
 stream = ExtResource("4_524hp")
 
 [node name="CheezUI" parent="." unique_id=1088254300 instance=ExtResource("5_6vfym")]
 visible = false
 
 [connection signal="on_interact" from="CheezButton" to="." method="_on_cheez_button_on_interact"]
+[connection signal="on_interact" from="InvestmentButton" to="." method="_on_investment_button_on_interact"]
 [connection signal="canceled" from="CheezUI" to="." method="_on_cheez_ui_canceled"]
+[connection signal="cheese_selected" from="CheezUI" to="." method="_on_cheez_ui_cheese_selected"]
 [connection signal="exited" from="CheezUI" to="." method="_on_cheez_ui_exited"]
