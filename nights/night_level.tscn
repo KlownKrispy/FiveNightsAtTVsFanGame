@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://skl0txeq5562" path="res://nights/night_level.gd" id="1_s8r6w"]
 [ext_resource type="Script" uid="uid://bs5xx8o2g86g8" path="res://player_camera.gd" id="3_n18wb"]
 [ext_resource type="PackedScene" uid="uid://c2jeab3ko47ue" path="res://models/office.tscn" id="4_i2u3b"]
+[ext_resource type="Theme" uid="uid://cc6ahq6dbi6th" path="res://UI/tooltip.tres" id="4_s8r6w"]
 [ext_resource type="PackedScene" uid="uid://5qekm5ogakup" path="res://models/radio.glb" id="5_15qni"]
+[ext_resource type="FontFile" uid="uid://bxbead6x187cy" path="res://cc0_assets/gnsh-bitmapfont/GNSH Bitmap Font.ttf" id="5_k8dar"]
 [ext_resource type="Script" uid="uid://c21guookju6pu" path="res://enemies/radio/enemy_radio.gd" id="6_b17ms"]
 [ext_resource type="Texture2D" uid="uid://dm11i7mbcjyl" path="res://models/radio_RadioFaceTextureAsleep.png" id="7_s56fd"]
 [ext_resource type="Texture2D" uid="uid://r84x4rruu075" path="res://models/radio_RadioFaceTextureHalfAsleep.png" id="8_ok0s7"]
@@ -910,6 +912,27 @@ libraries/ = SubResource("AnimationLibrary_e2o6t")
 target_position = Vector3(0, 0, -4)
 collision_mask = 2
 collide_with_areas = true
+
+[node name="TooltipPanel" type="PanelContainer" parent="PlayerCamera" unique_id=402156810]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 138.0
+offset_top = -145.0
+offset_right = 635.0
+offset_bottom = 159.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tooltip" type="RichTextLabel" parent="PlayerCamera/TooltipPanel" unique_id=785403223]
+layout_mode = 2
+theme = ExtResource("4_s8r6w")
+theme_override_fonts/normal_font = ExtResource("5_k8dar")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Empty Tooltip"
 
 [node name="Office" parent="." unique_id=300754981 instance=ExtResource("4_i2u3b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0028089285, 3.0030186, 0.009365201)

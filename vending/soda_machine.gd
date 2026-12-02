@@ -1,7 +1,68 @@
 extends Node3D
 
+@onready var cheese_button: SodaButton = $CheeseButton
+@onready var time_forward_button: SodaButton = $TimeForwardButton
+@onready var time_backward_button: SodaButton = $TimeBackwardButton
+@onready var investment_button: SodaButton = $InvestmentButton
+
+@export var cheeseMaxPerNight: int = 1
+var cheesesThisNight: int = 0
+@export var cheeseDuration: int = 120
+
+@export var investmentMinutesPerToken: int = 120
+var investmentMinutes: int = 0
+@export var investmentMaxPerNight: int = 1
+var investmentsThisNight: int = 0
+
+@export var timeForwardDuration: int = 120
+@export var timeForwardMaxPerNight: int = 1
+var timeForwardThisNight: int = 0
+
+@export var timeBackwardDuration: int = 120
+@export var timeBackwardMaxPerNight: int = 1
+var timeBackwardThisNight: int = 0
+
+
 func _ready() -> void:
 	Night.minute_passed.connect(_on_minute_passed)
+	_update_tooltips()
+
+func _pluralize(singular: String, amount: int) -> String:
+	if amount == 1:
+		return singular
+	return singular + "s"
+
+func _stringify_duration_positive(i: int) -> String:
+	@warning_ignore("integer_division")
+	var hours: int = int(i / 60)
+	var minutes: int = i % 60
+	if hours <= 0:
+		return "%d %s" % [minutes, _pluralize("minute", minutes)]
+	if minutes == 0:
+		return "%d %s" % [hours, _pluralize("hour", hours)]
+	return "%d %s and %d %s" % [
+		hours, _pluralize("hour", hours),
+		minutes, _pluralize("minute", minutes),
+	]
+
+func _stringify_duration(i: int) -> String:
+	var posStr := _stringify_duration_positive(absi(i))
+	if i >= 0:
+		return posStr
+	return posStr + " ago"
+
+func _update_tooltips() -> void:
+	cheese_button.set_tooltip_value("duration", _stringify_duration(cheeseDuration))
+	cheese_button.set_tooltip_value("uses", str(cheeseMaxPerNight - cheesesThisNight))
+
+	investment_button.set_tooltip_value("duration", _stringify_duration(cheeseDuration))
+	investment_button.set_tooltip_value("uses", str(investmentMaxPerNight - investmentsThisNight))
+	
+	time_forward_button.set_tooltip_value("duration", _stringify_duration(timeForwardDuration))
+	time_forward_button.set_tooltip_value("uses", str(timeForwardMaxPerNight - timeForwardThisNight))
+	
+	time_backward_button.set_tooltip_value("duration", _stringify_duration(timeBackwardDuration))
+	time_backward_button.set_tooltip_value("uses", str(timeBackwardMaxPerNight - timeBackwardThisNight))
 
 @onready var cheez_ui: Control = $CheezUI
 
@@ -18,20 +79,13 @@ func _on_cheez_button_on_interact() -> void:
 func _on_cheez_ui_exited() -> void:
 	_hide_cheez_ui()
 
-@onready var cheez_button: SodaButton = $CheezButton
-@export var cheeseMaxPerNight: int = 1
-
-var cheesesThisNight: int = 0
-
 func _on_cheez_ui_canceled() -> void:
-	MinigameTracker.add_coins(cheez_button.cost)
+	MinigameTracker.add_coins(cheese_button.cost)
 
 func _on_cheez_ui_cheese_selected() -> void:
 	cheesesThisNight += 1
 	if cheesesThisNight >= cheeseMaxPerNight:
-		cheez_button.set_disabled(true)
-
-@onready var investment_button: SodaButton = $InvestmentButton
+		cheese_button.set_disabled(true)
 
 var investing := false
 
@@ -39,8 +93,6 @@ func _on_investment_button_on_interact() -> void:
 	investment_button.set_disabled(true)
 	investing = true
 
-var investmentMinutes: int = 0
-@export var investmentMinutesPerToken: int = 120
 func _on_minute_passed() -> void:
 	if not investing:
 		return

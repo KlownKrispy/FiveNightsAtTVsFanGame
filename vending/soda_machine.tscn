@@ -6,6 +6,49 @@
 [ext_resource type="AudioStream" uid="uid://dpfubhvn1j3rm" path="res://computer/sfx/click_down.wav" id="4_524hp"]
 [ext_resource type="PackedScene" uid="uid://dmphf4gt2sdfe" path="res://vending/cheez_ui.tscn" id="5_6vfym"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7oggu"]
+albedo_color = Color(0.4, 0.25333333, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.6333333, 0, 1)
+
+[sub_resource type="Animation" id="Animation_iu0sx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.49, 2.814, -0.053)]
+}
+
+[sub_resource type="Animation" id="Animation_4v2jo"]
+resource_name = "pressed"
+length = 0.5
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1.49, 2.814, -0.053), Vector3(1.562, 2.814, -0.053), Vector3(1.49, 2.814, -0.053)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pytmp"]
+_data = {
+&"RESET": SubResource("Animation_iu0sx"),
+&"pressed": SubResource("Animation_4v2jo")
+}
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3220"]
 albedo_color = Color(0.39748234, 5.4147097e-07, 2.1658838e-07, 1)
 emission_enabled = true
@@ -23,7 +66,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(1.4901123, 2.6671422, -0.052532196)]
+"values": [Vector3(1.4901123, 2.5566826, -0.052532196)]
 }
 
 [sub_resource type="Animation" id="Animation_xex6t"]
@@ -42,7 +85,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(1.4901123, 2.6671422, -0.052532196), Vector3(1.5618415, 2.6671422, -0.052532196), Vector3(1.4901123, 2.6671422, -0.052532196)]
+"values": [Vector3(1.49, 2.557, -0.053), Vector3(1.562, 2.557, -0.053), Vector3(1.49, 2.557, -0.053)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6kji4"]
@@ -52,12 +95,12 @@ _data = {
 &"pressed": SubResource("Animation_aa0lp")
 }
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7oggu"]
-albedo_color = Color(0.4, 0.25333333, 0, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6vfym"]
+albedo_color = Color(0.39748234, 5.4147097e-07, 2.1658838e-07, 1)
 emission_enabled = true
-emission = Color(1, 0.6333333, 0, 1)
+emission = Color(0.8891668, 0.97, 0, 1)
 
-[sub_resource type="Animation" id="Animation_iu0sx"]
+[sub_resource type="Animation" id="Animation_it1h6"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -69,13 +112,12 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(1.49, 2.333, -0.053)]
+"values": [Vector3(1.4901123, 2.294328, -0.052532196)]
 }
 
-[sub_resource type="Animation" id="Animation_4v2jo"]
+[sub_resource type="Animation" id="Animation_6vfym"]
 resource_name = "pressed"
 length = 0.5
-step = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -86,13 +128,13 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(1.49, 2.333, -0.053), Vector3(1.562, 2.333, -0.053), Vector3(1.49, 2.333, -0.053)]
+"values": [Vector3(1.4901123, 2.294328, -0.052532196), Vector3(1.562, 2.294, -0.053), Vector3(1.4901123, 2.294328, -0.052532196)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_pytmp"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_it1h6"]
 _data = {
-&"RESET": SubResource("Animation_iu0sx"),
-&"pressed": SubResource("Animation_4v2jo")
+&"RESET": SubResource("Animation_it1h6"),
+&"pressed": SubResource("Animation_6vfym")
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47i62"]
@@ -112,7 +154,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(1.49, 2, -0.053)]
+"values": [Vector3(1.49, 2.0376618, -0.053)]
 }
 
 [sub_resource type="Animation" id="Animation_r62pu"]
@@ -129,7 +171,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(1.49, 2, -0.053), Vector3(1.562, 2, -0.053), Vector3(1.49, 2, -0.053)]
+"values": [Vector3(1.49, 2.038, -0.053), Vector3(1.562, 2.038, -0.053), Vector3(1.49, 2.038, -0.053)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f2mv6"]
@@ -140,6 +182,7 @@ _data = {
 
 [node name="SodaMachine" type="Node3D" unique_id=665492204]
 script = ExtResource("1_efcg6")
+metadata/_edit_group_ = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=549618345]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7380371, 1.2797852, -0.052532196)
@@ -151,50 +194,98 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07624054, 0.10196793, 0)
 operation = 2
 size = Vector3(0.38684082, 0.41882324, 1)
 
-[node name="SoderButton" type="CSGBox3D" parent="." unique_id=1070591678]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4901123, 2.6671422, -0.052532196)
+[node name="CheeseButton" type="CSGBox3D" parent="." unique_id=423930207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.49, 2.814, -0.053)
 use_collision = true
 collision_layer = 2
 collision_mask = 2
-size = Vector3(0.15698242, 0.25775146, 1)
-material = SubResource("StandardMaterial3D_w3220")
-script = ExtResource("2_6vfym")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="SoderButton" unique_id=438951000]
-libraries/ = SubResource("AnimationLibrary_6kji4")
-
-[node name="ErrorNoise" type="AudioStreamPlayer" parent="SoderButton" unique_id=1299282992]
-stream = ExtResource("3_it1h6")
-
-[node name="ClickNoise" type="AudioStreamPlayer" parent="SoderButton" unique_id=920432389]
-stream = ExtResource("4_524hp")
-
-[node name="CheezButton" type="CSGBox3D" parent="." unique_id=423930207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.49, 2.333, -0.053)
-use_collision = true
-collision_layer = 2
-collision_mask = 2
-size = Vector3(0.15698242, 0.25482178, 1)
+size = Vector3(0.157, 0.2, 1)
 material = SubResource("StandardMaterial3D_7oggu")
 script = ExtResource("2_6vfym")
+tooltip = "[center][color=gold][b]Curd Coke[/b]
+[i][font_size=16]A cheesy cola delight for the whole family![/font_size][/i]
+[/color][/center][hr]
+Select an enemy to cheese for {duration} hours.
+Cheesed enemies are pacified.
+Uses remaining tonight: {uses}"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CheezButton" unique_id=1247220560]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CheeseButton" unique_id=1247220560]
 libraries/ = SubResource("AnimationLibrary_pytmp")
 
-[node name="ErrorNoise" type="AudioStreamPlayer" parent="CheezButton" unique_id=958874968]
+[node name="ErrorNoise" type="AudioStreamPlayer" parent="CheeseButton" unique_id=958874968]
 stream = ExtResource("3_it1h6")
 
-[node name="ClickNoise" type="AudioStreamPlayer" parent="CheezButton" unique_id=1193233989]
+[node name="ClickNoise" type="AudioStreamPlayer" parent="CheeseButton" unique_id=1193233989]
 stream = ExtResource("4_524hp")
 
-[node name="InvestmentButton" type="CSGBox3D" parent="." unique_id=1241735065]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.49, 2, -0.053)
+[node name="OmniLight3D" type="OmniLight3D" parent="CheeseButton" unique_id=714608512]
+omni_range = 0.5
+
+[node name="TimeForwardButton" type="CSGBox3D" parent="." unique_id=1070591678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4901123, 2.5566826, -0.052532196)
 use_collision = true
 collision_layer = 2
 collision_mask = 2
-size = Vector3(0.15698242, 0.27093506, 1)
+size = Vector3(0.157, 0.2, 1)
+material = SubResource("StandardMaterial3D_w3220")
+script = ExtResource("2_6vfym")
+tooltip = "[center][color=red][b]Piperine Pop[/b]
+[i][font_size=16]We put black pepper in soda. Limited Edition![/font_size][/i]
+[/color][/center][hr]
+Advances time by {duration}. Only usable if printer is sated.
+Uses remaining tonight: {uses}"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TimeForwardButton" unique_id=438951000]
+libraries/ = SubResource("AnimationLibrary_6kji4")
+
+[node name="ErrorNoise" type="AudioStreamPlayer" parent="TimeForwardButton" unique_id=1299282992]
+stream = ExtResource("3_it1h6")
+
+[node name="ClickNoise" type="AudioStreamPlayer" parent="TimeForwardButton" unique_id=920432389]
+stream = ExtResource("4_524hp")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="TimeForwardButton" unique_id=1956617107]
+omni_range = 0.8830945
+
+[node name="TimeBackwardButton" type="CSGBox3D" parent="." unique_id=1220381411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4901123, 2.294328, -0.052532196)
+use_collision = true
+collision_layer = 2
+collision_mask = 2
+size = Vector3(0.157, 0.2, 1)
+material = SubResource("StandardMaterial3D_6vfym")
+script = ExtResource("2_6vfym")
+tooltip = "[center][color=green_yellow][b]Temporal Twist[/b]
+[i][font_size=16]Pure citric acid isn't as sour! May cause immediate loss of tooth enamel, ulcers, and a sense of déjà vu.[/font_size][/i]
+[/color][/center][hr]
+Reverses time by {duration}. Sends all enemies back.
+Uses remaining tonight: {uses}"
+
+[node name="ErrorNoise" type="AudioStreamPlayer" parent="TimeBackwardButton" unique_id=633876731]
+stream = ExtResource("3_it1h6")
+
+[node name="ClickNoise" type="AudioStreamPlayer" parent="TimeBackwardButton" unique_id=292424352]
+stream = ExtResource("4_524hp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TimeBackwardButton" unique_id=1960840735]
+libraries/ = SubResource("AnimationLibrary_it1h6")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="TimeBackwardButton" unique_id=289754661]
+omni_range = 0.8830945
+
+[node name="InvestmentButton" type="CSGBox3D" parent="." unique_id=1241735065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.49, 2.0376618, -0.053)
+use_collision = true
+collision_layer = 2
+collision_mask = 2
+size = Vector3(0.157, 0.2, 1)
 material = SubResource("StandardMaterial3D_47i62")
 script = ExtResource("2_6vfym")
+tooltip = "[center][color=aqua][b]Shareholder Soda[/b]
+[i][font_size=16]Half the flavor of competing brands! Tastes like none with a hint of blue![/font_size][/i]
+[/color][/center][hr]
+Generate coins every {duration} minutes for the rest of the night.
+Uses remaining tonight: {uses}"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="InvestmentButton" unique_id=534448484]
 libraries/ = SubResource("AnimationLibrary_f2mv6")
@@ -205,10 +296,13 @@ stream = ExtResource("3_it1h6")
 [node name="ClickNoise" type="AudioStreamPlayer" parent="InvestmentButton" unique_id=1663534808]
 stream = ExtResource("4_524hp")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="InvestmentButton" unique_id=403868735]
+omni_range = 0.8830945
+
 [node name="CheezUI" parent="." unique_id=1088254300 instance=ExtResource("5_6vfym")]
 visible = false
 
-[connection signal="on_interact" from="CheezButton" to="." method="_on_cheez_button_on_interact"]
+[connection signal="on_interact" from="CheeseButton" to="." method="_on_cheez_button_on_interact"]
 [connection signal="on_interact" from="InvestmentButton" to="." method="_on_investment_button_on_interact"]
 [connection signal="canceled" from="CheezUI" to="." method="_on_cheez_ui_canceled"]
 [connection signal="cheese_selected" from="CheezUI" to="." method="_on_cheez_ui_cheese_selected"]

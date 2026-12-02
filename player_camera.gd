@@ -2,6 +2,8 @@ extends Camera3D
 @onready var camera_animator: AnimationPlayer = $CameraAnimator
 @onready var interact_ray: RayCast3D = $InteractRay
 @onready var flashlight: SpotLight3D = $Flashlight
+@onready var tooltip_panel: PanelContainer = $TooltipPanel
+@onready var tooltip: RichTextLabel = $TooltipPanel/Tooltip
 
 @export var INTERACTION_RAY_LENGTH := 4.0
 func _ready() -> void:
@@ -59,6 +61,10 @@ func _process(_delta: float) -> void:
 		flashlight.visible = false
 	if interact_ray.is_colliding():
 		var object := interact_ray.get_collider()
+		if "get_tooltip" in object:
+			if object.get_tooltip is Callable:
+				tooltip.text = object.get_tooltip()
+				tooltip_panel.visible = true
 		# TODO
 		if not Input.is_action_just_pressed("interact"):
 			return

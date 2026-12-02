@@ -63,27 +63,27 @@ func _show_computer(collider: Area3D) -> void:
 	onComputer = true
 	collider.computer.show_computer()
 	crosshair.visible = false
-	var positionIndexShow: int = 0
-	var rotationIndexShow: int = 0
-	var positionIndexReturn: int = 0
-	var rotationIndexReturn: int = 0
+	var _positionIndexShow: int = 0
+	var _rotationIndexShow: int = 0
+	var _positionIndexReturn: int = 0
+	var _rotationIndexReturn: int = 0
 	for ti in animation_player.get_animation("show_computer").get_track_count():
 		var path := animation_player.get_animation("show_computer").track_get_path(ti)
 		if path == NodePath(".:position"):
-			positionIndexShow = ti
+			_positionIndexShow = ti
 			continue
 		if path == NodePath(".:rotation"):
-			rotationIndexShow = ti
+			_rotationIndexShow = ti
 			continue
 	for ti in animation_player.get_animation("return_from_computer").get_track_count():
 		var path := animation_player.get_animation("return_from_computer").track_get_path(ti)
 		if path == NodePath(".:position"):
-			positionIndexReturn = ti
+			_positionIndexReturn = ti
 			continue
 		if path == NodePath(".:rotation"):
-			rotationIndexReturn = ti
+			_rotationIndexReturn = ti
 			continue
-	var target := Vector3(0, 1.977, -1.463) - camera_3d.global_position
+	var _target := Vector3(0, 1.977, -1.463) - camera_3d.global_position
 	# this isn't working and i have no idea why
 	#animation_player.get_animation("show_computer").track_insert_key(positionIndexShow, 0, camera_3d.position)
 	#animation_player.get_animation("show_computer").track_insert_key(positionIndexShow, 0.5, target)

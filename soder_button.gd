@@ -6,13 +6,32 @@ signal on_interact
 @onready var error_noise: AudioStreamPlayer = $ErrorNoise
 @onready var click_noise: AudioStreamPlayer = $ClickNoise
 @export var cost: int = 1
+@onready var omni_light_3d: OmniLight3D = $OmniLight3D
+
+@export_multiline() var tooltip := "PLACEHOLDER"
 
 var disabled := true
+
+var tooltipValues: Dictionary[String, String] = {}
+
+func set_tooltip_value(find: String, replace: String) -> void:
+	tooltipValues[find] = replace
+
+func get_tooltip() -> String:
+	var replacedTooltip := tooltip
+	for key in tooltipValues:
+		var find := "{%s}" % key
+		var replace := tooltipValues[key]
+		replacedTooltip = replacedTooltip.replace(find, replace)
+	return replacedTooltip
 
 func _ready() -> void:
 	MinigameTracker.coins_changed.connect(_coins_changed)
 	_coins_changed(0, MinigameTracker.coinsBalance)
 	Night.night_changed.connect(_coins_changed.bind(0, MinigameTracker.coinsBalance))
+	omni_light_3d.light_color = material.emission
+	omni_light_3d.omni_range = 0.5
+	omni_light_3d.light_energy = 0.25
 
 func _coins_changed(_amount: int, total: int) -> void:
 	if Night.is_daytime():
