@@ -202,10 +202,11 @@ collision_mask = 2
 size = Vector3(0.157, 0.2, 1)
 material = SubResource("StandardMaterial3D_7oggu")
 script = ExtResource("2_6vfym")
+cost = 3
 tooltip = "[center][color=gold][b]Curd Coke[/b]
 [i][font_size=16]A cheesy cola delight for the whole family![/font_size][/i]
 [/color][/center][hr]
-Select an enemy to cheese for {duration} hours.
+Select an enemy to cheese for {duration}.
 Cheesed enemies are pacified.
 Uses remaining tonight: {uses}"
 
@@ -229,6 +230,7 @@ collision_mask = 2
 size = Vector3(0.157, 0.2, 1)
 material = SubResource("StandardMaterial3D_w3220")
 script = ExtResource("2_6vfym")
+cost = 3
 tooltip = "[center][color=red][b]Piperine Pop[/b]
 [i][font_size=16]We put black pepper in soda. Limited Edition![/font_size][/i]
 [/color][/center][hr]
@@ -255,6 +257,7 @@ collision_mask = 2
 size = Vector3(0.157, 0.2, 1)
 material = SubResource("StandardMaterial3D_6vfym")
 script = ExtResource("2_6vfym")
+cost = 5
 tooltip = "[center][color=green_yellow][b]Temporal Twist[/b]
 [i][font_size=16]Pure citric acid isn't as sour! May cause immediate loss of tooth enamel, ulcers, and a sense of déjà vu.[/font_size][/i]
 [/color][/center][hr]
@@ -284,7 +287,7 @@ script = ExtResource("2_6vfym")
 tooltip = "[center][color=aqua][b]Shareholder Soda[/b]
 [i][font_size=16]Half the flavor of competing brands! Tastes like none with a hint of blue![/font_size][/i]
 [/color][/center][hr]
-Generate coins every {duration} minutes for the rest of the night.
+Generate coins every {duration} for the rest of the night.
 Uses remaining tonight: {uses}"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="InvestmentButton" unique_id=534448484]
