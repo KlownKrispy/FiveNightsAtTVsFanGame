@@ -25,6 +25,8 @@ var timeBackwardThisNight: int = 0
 
 func _ready() -> void:
 	Night.minute_passed.connect(_on_minute_passed)
+	EventBus.printer_errored.connect(_on_printer_errored)
+	EventBus.printer_error_resolved.connect(_on_printer_error_resolved)
 	_update_tooltips()
 
 func _pluralize(singular: String, amount: int) -> String:
@@ -90,7 +92,9 @@ func _on_cheez_ui_cheese_selected() -> void:
 var investing := false
 
 func _on_investment_button_on_interact() -> void:
-	investment_button.set_disabled(true)
+	investmentsThisNight += 1
+	if investmentsThisNight >= investmentMaxPerNight:
+		investment_button.set_disabled(true)
 	investing = true
 
 func _on_minute_passed() -> void:
@@ -102,3 +106,26 @@ func _on_minute_passed() -> void:
 	@warning_ignore("integer_division")
 	MinigameTracker.add_coins(int(investmentMinutes / investmentMinutesPerToken))
 	investmentMinutes %= investmentMinutesPerToken
+
+func _on_time_forward_button_on_interact() -> void:
+	timeForwardThisNight += 1
+	if timeForwardThisNight >= timeForwardMaxPerNight:
+		time_forward_button.set_disabled(true)
+	Night.skip_time(timeForwardDuration)
+
+func _on_time_backward_button_on_interact() -> void:
+	timeBackwardThisNight += 1
+	if timeBackwardThisNight >= timeBackwardMaxPerNight:
+		time_backward_button.set_disabled(true)
+	Night.reverse_time(timeBackwardDuration)
+
+func _on_printer_errored(_error: Printer.PrinterError) -> void:
+	time_forward_button.set_disabled(true)
+
+func _on_printer_error_resolved() -> void:
+	var disabled := false
+	if timeForwardThisNight >= timeForwardMaxPerNight:
+		disabled = true
+	elif MinigameTracker.coinsBalance < time_forward_button.cost:
+		disabled = true
+	time_forward_button.set_disabled(disabled)

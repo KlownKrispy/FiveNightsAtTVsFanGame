@@ -10,7 +10,7 @@ signal on_interact
 
 @export_multiline() var tooltip := "PLACEHOLDER"
 
-var disabled := true
+var disabled := false
 
 var tooltipValues: Dictionary[String, String] = {}
 
@@ -37,7 +37,8 @@ func _coins_changed(_amount: int, total: int) -> void:
 	if Night.is_daytime():
 		set_disabled(true)
 		return
-	set_disabled(total < cost)
+	if not disabled:
+		set_disabled(total < cost)
 
 func set_disabled(v: bool) -> void:
 	disabled = v

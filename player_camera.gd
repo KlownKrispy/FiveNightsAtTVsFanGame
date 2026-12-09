@@ -65,6 +65,8 @@ func _process(_delta: float) -> void:
 			if object.get_tooltip is Callable:
 				tooltip.text = object.get_tooltip()
 				tooltip_panel.visible = true
+		else:
+			tooltip_panel.visible = false
 		# TODO
 		if not Input.is_action_just_pressed("interact"):
 			return
@@ -76,6 +78,7 @@ func _process(_delta: float) -> void:
 			object.interact(null)
 	else:
 		Input.set_custom_mouse_cursor(null)
+		tooltip_panel.visible = false
 
 var _changingToForward := false
 func _on_camera_change_state(oldState: EventBus.CameraState, newState: EventBus.CameraState) -> void:

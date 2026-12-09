@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://skl0txeq5562" path="res://nights/night_level.gd" id="1_s8r6w"]
 [ext_resource type="Script" uid="uid://bs5xx8o2g86g8" path="res://player_camera.gd" id="3_n18wb"]
 [ext_resource type="PackedScene" uid="uid://c2jeab3ko47ue" path="res://models/office.tscn" id="4_i2u3b"]
+[ext_resource type="Script" uid="uid://nfls7qfcq76w" path="res://UI/tooltip.gd" id="4_k8dar"]
 [ext_resource type="Theme" uid="uid://cc6ahq6dbi6th" path="res://UI/tooltip.tres" id="4_s8r6w"]
 [ext_resource type="PackedScene" uid="uid://5qekm5ogakup" path="res://models/radio.glb" id="5_15qni"]
 [ext_resource type="FontFile" uid="uid://bxbead6x187cy" path="res://cc0_assets/gnsh-bitmapfont/GNSH Bitmap Font.ttf" id="5_k8dar"]
@@ -310,6 +311,15 @@ _data = {
 &"return_from_right": SubResource("Animation_7jktm"),
 &"show_monitor": SubResource("Animation_j5wjh")
 }
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_k8dar"]
+allow_unpress = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_wgnbp"]
+viewport_path = NodePath("GamesUI/Flappy/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_j1848"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qhcbd"]
 albedo_texture = ExtResource("7_s56fd")
@@ -925,6 +935,7 @@ offset_right = 635.0
 offset_bottom = 159.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("4_k8dar")
 
 [node name="Tooltip" type="RichTextLabel" parent="PlayerCamera/TooltipPanel" unique_id=785403223]
 layout_mode = 2
@@ -936,6 +947,27 @@ text = "Empty Tooltip"
 
 [node name="Office" parent="." unique_id=300754981 instance=ExtResource("4_i2u3b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0028089285, 3.0030186, 0.009365201)
+
+[node name="PrinterCamera" parent="Office/GameCameraViewport" parent_id_path=PackedInt32Array(300754981, 1120693687) index="4" unique_id=1872522514]
+transform = Transform3D(-0.7071068, 0.35355338, -0.61237246, 0, 0.8660254, 0.50000006, 0.7071068, 0.35355338, -0.61237246, -17.5, 5, -10.5)
+
+[node name="CamerasTab" parent="Office/SubViewport/Computer/UI" parent_id_path=PackedInt32Array(300754981, 1946148648, 1762670608) index="3" unique_id=89113343]
+button_group = SubResource("ButtonGroup_k8dar")
+
+[node name="GamesTab" parent="Office/SubViewport/Computer/UI" parent_id_path=PackedInt32Array(300754981, 1946148648, 1762670608) index="4" unique_id=615822567]
+button_group = SubResource("ButtonGroup_k8dar")
+
+[node name="MailTab" parent="Office/SubViewport/Computer/UI" parent_id_path=PackedInt32Array(300754981, 1946148648, 1762670608) index="5" unique_id=1237005857]
+button_group = SubResource("ButtonGroup_k8dar")
+
+[node name="HorseTab" parent="Office/SubViewport/Computer/UI" parent_id_path=PackedInt32Array(300754981, 1946148648, 1762670608) index="7" unique_id=1092353379]
+button_group = SubResource("ButtonGroup_k8dar")
+
+[node name="Sprite2D" parent="Office/SubViewport/Computer/GamesUI/Flappy" parent_id_path=PackedInt32Array(300754981, 1946148648, 1133491391) index="0" unique_id=1162206074]
+texture = SubResource("ViewportTexture_wgnbp")
+
+[node name="PCTexture" parent="Office" index="21" unique_id=500779539]
+texture = SubResource("ViewportTexture_j1848")
 
 [node name="Enemies" type="Node" parent="." unique_id=1856473854]
 
@@ -979,7 +1011,7 @@ texture = ExtResource("12_4alm8")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -16, 8, -9)
 shadow_enabled = true
 spot_range = 10.0
-spot_angle = 25.368065
+spot_angle = 40.0
 
 [node name="Printer" parent="Enemies" unique_id=813060425 instance=ExtResource("13_og2t4")]
 transform = Transform3D(-0.8838835, 0, -0.8838835, 0, 1.25, 0, 0.8838835, 0, -0.8838835, -14, 0, -7)
@@ -1048,3 +1080,6 @@ visible = false
 [connection signal="timeout" from="Enemies/Radio/MoveTimer" to="Enemies/Radio" method="_on_move_timer_timeout"]
 [connection signal="timeout" from="Enemies/Printer/ErrorTimer" to="Enemies/Printer" method="_on_error_timer_timeout"]
 [connection signal="timeout" from="Enemies/TV/MoveTimer" to="Enemies/TV" method="_on_move_timer_timeout"]
+
+[editable path="Office"]
+[editable path="Office/SubViewport/Computer"]

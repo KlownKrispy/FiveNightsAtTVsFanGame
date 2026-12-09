@@ -220,6 +220,7 @@ stream = ExtResource("3_it1h6")
 stream = ExtResource("4_524hp")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="CheeseButton" unique_id=714608512]
+visible = false
 omni_range = 0.5
 
 [node name="TimeForwardButton" type="CSGBox3D" parent="." unique_id=1070591678]
@@ -247,6 +248,7 @@ stream = ExtResource("3_it1h6")
 stream = ExtResource("4_524hp")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="TimeForwardButton" unique_id=1956617107]
+visible = false
 omni_range = 0.8830945
 
 [node name="TimeBackwardButton" type="CSGBox3D" parent="." unique_id=1220381411]
@@ -274,6 +276,7 @@ stream = ExtResource("4_524hp")
 libraries/ = SubResource("AnimationLibrary_it1h6")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="TimeBackwardButton" unique_id=289754661]
+visible = false
 omni_range = 0.8830945
 
 [node name="InvestmentButton" type="CSGBox3D" parent="." unique_id=1241735065]
@@ -300,12 +303,15 @@ stream = ExtResource("3_it1h6")
 stream = ExtResource("4_524hp")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="InvestmentButton" unique_id=403868735]
+visible = false
 omni_range = 0.8830945
 
 [node name="CheezUI" parent="." unique_id=1088254300 instance=ExtResource("5_6vfym")]
 visible = false
 
 [connection signal="on_interact" from="CheeseButton" to="." method="_on_cheez_button_on_interact"]
+[connection signal="on_interact" from="TimeForwardButton" to="." method="_on_time_forward_button_on_interact"]
+[connection signal="on_interact" from="TimeBackwardButton" to="." method="_on_time_backward_button_on_interact"]
 [connection signal="on_interact" from="InvestmentButton" to="." method="_on_investment_button_on_interact"]
 [connection signal="canceled" from="CheezUI" to="." method="_on_cheez_ui_canceled"]
 [connection signal="cheese_selected" from="CheezUI" to="." method="_on_cheez_ui_cheese_selected"]
