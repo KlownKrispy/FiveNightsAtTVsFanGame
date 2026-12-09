@@ -33,6 +33,8 @@ signal on_radio_cheese_state_changed(cheesed: bool)
 signal on_internet_cheese_state_changed(cheesed: bool)
 
 signal on_add_mail(contents: EmailContents)
+
+signal force_reset_enemies
 @warning_ignore_restore("unused_signal")
 
 var showUIButtons := true

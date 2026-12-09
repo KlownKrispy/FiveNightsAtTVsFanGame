@@ -18,6 +18,7 @@ func _ready() -> void:
 	_begin_error_clock()
 	EventBus.printer_error_resolved.connect(_on_error_resolved)
 	Night.minute_passed.connect(_minute_passed)
+	Night.time_skipped.connect(_time_skipped)
 
 func _night_changed() -> void:
 	if Night.get_current_night().printerActive and not Night.is_daytime():
@@ -25,14 +26,23 @@ func _night_changed() -> void:
 	else:
 		_workload = 0
 
+func _time_skipped(minutes: int) -> void:
+	if _errored:
+		return
+	_workload = maxi(0, _workload - minutes)
+	_check_night()
+
+func _check_night() -> void:
+	var elapsed := Night.get_current_time() - Night.get_current_night().nightTimeStart
+	if _workload <= 0 and elapsed >= Night.get_current_night().nightLength:
+		Night.end_night()
+
 func _minute_passed() -> void:
 	if _errored:
 		return
 	_workload -= 1
 	_workload = maxi(0, _workload)
-	var elapsed := Night.get_current_time() - Night.get_current_night().nightTimeStart
-	if _workload <= 0 and elapsed >= Night.get_current_night().nightLength:
-		Night.end_night()
+	_check_night()
 
 func _begin_error_clock():
 	_errored = false

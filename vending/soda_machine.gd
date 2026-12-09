@@ -98,6 +98,9 @@ func _on_investment_button_on_interact() -> void:
 	investing = true
 
 func _on_minute_passed() -> void:
+	if Night.is_in_overtime():
+		time_backward_button.set_disabled(true)
+		time_forward_button.set_disabled(true)
 	if not investing:
 		return
 	investmentMinutes += 1
@@ -118,6 +121,7 @@ func _on_time_backward_button_on_interact() -> void:
 	if timeBackwardThisNight >= timeBackwardMaxPerNight:
 		time_backward_button.set_disabled(true)
 	Night.reverse_time(timeBackwardDuration)
+	EventBus.force_reset_enemies.emit()
 
 func _on_printer_errored(_error: Printer.PrinterError) -> void:
 	time_forward_button.set_disabled(true)
@@ -127,5 +131,7 @@ func _on_printer_error_resolved() -> void:
 	if timeForwardThisNight >= timeForwardMaxPerNight:
 		disabled = true
 	elif MinigameTracker.coinsBalance < time_forward_button.cost:
+		disabled = true
+	elif Night.is_in_overtime():
 		disabled = true
 	time_forward_button.set_disabled(disabled)

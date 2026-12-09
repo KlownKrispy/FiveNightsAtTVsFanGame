@@ -3,9 +3,9 @@ extends Label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Night.minute_passed.connect(_minute_passed)
+	Night.time_changed.connect(_time_changed)
 
-func _minute_passed() -> void:
+func _time_changed() -> void:
 	var hour := Night.get_clock_hour()
 	var minute := Night.get_clock_minute()
 	var suffix = "AM"

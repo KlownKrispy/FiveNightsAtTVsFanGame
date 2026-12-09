@@ -85,17 +85,38 @@ func start_night() -> void:
 	_activeTimeDilation = get_current_night().internetBonusTimeDilation
 	_minuteTimer.start(get_current_seconds_per_minute())
 	night_changed.emit()
+	time_changed.emit()
 
 func get_current_night() -> NightConfig:
 	return _currentNight
 
 func _on_minute_timer_timeout() -> void:
-	minute_passed.emit()
 	_currentTime += 1
+	minute_passed.emit()
+	time_changed.emit()
 	if (_currentTime % 60) == 0:
 		hour_passed.emit()
 	_minuteTimer.start(get_current_seconds_per_minute())
 
+func reverse_time(minutes: int) -> void:
+	if minutes <= 0:
+		return
+	var minTime := get_current_night().nightTimeStart
+	_currentTime = maxi(_currentTime - minutes, minTime)
+	time_changed.emit()
+func skip_time(minutes: int) -> void:
+	if minutes <= 0:
+		return
+	var maxTime := get_current_night().nightTimeStart + get_current_night().nightLength
+	var oldTime := _currentTime
+	_currentTime = mini(_currentTime + minutes, maxTime)
+	time_changed.emit()
+	time_skipped.emit(_currentTime - oldTime)
+
 signal night_changed
+
+signal time_changed
 signal minute_passed
 signal hour_passed
+
+signal time_skipped(minutes: int)

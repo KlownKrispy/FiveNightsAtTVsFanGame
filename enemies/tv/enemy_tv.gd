@@ -36,6 +36,19 @@ func _ready() -> void:
 	move_timer.start(randf_range(minMoveTime, maxMoveTime))
 	EventBus.on_change_state.connect(_on_camera_change_state)
 	EventBus.on_tv_cheese_state_changed.connect(_on_cheese_state_changed)
+	EventBus.force_reset_enemies.connect(_force_reset)
+
+func _force_reset() -> void:
+	currentState = "idle"
+	if _is_on_attack_state():
+		animation_player.play("leaving")
+		walk_sound.pitch_scale = 0.8 + 0.4 * randf()
+		walk_sound.play()
+	move_timer.start(randf_range(minMoveTime, maxMoveTime))
+	hideTimeRemaining = hideTime
+	debug_bar_attack.visible = false
+	debug_bar_hide.visible = false
+	_readyToAttack = false
 
 func _on_cheese_state_changed(cheesed: bool) -> void:
 	if cheesed:
@@ -59,15 +72,7 @@ func _process(delta: float) -> void:
 		debug_bar_hide.max_value = hideTime
 		debug_bar_hide.value = hideTime - hideTimeRemaining
 	if hideTimeRemaining <= 0.0:
-		currentState = "idle"
-		animation_player.play("leaving")
-		walk_sound.pitch_scale = 0.8 + 0.4 * randf()
-		walk_sound.play()
-		move_timer.start(randf_range(minMoveTime, maxMoveTime))
-		hideTimeRemaining = hideTime
-		debug_bar_attack.visible = false
-		debug_bar_hide.visible = false
-		_readyToAttack = false
+		_force_reset()
 		return
 
 func _is_on_attack_state() -> bool:

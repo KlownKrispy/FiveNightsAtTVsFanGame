@@ -41,6 +41,15 @@ func _ready() -> void:
 	EventBus.on_change_state.connect(_on_camera_change_state)
 	EventBus.flashlight_triggered.connect(_flashlight_triggered)
 	EventBus.on_radio_cheese_state_changed.connect(_on_cheese_state_changed)
+	EventBus.force_reset_enemies.connect(_force_reset)
+
+func _force_reset() -> void:
+	currentState = "idle"
+	animation_player.play(currentState)
+	move_timer.start(randf_range(minMoveTime, maxMoveTime))
+	enemy_progress.visible = false
+	health = maxHealth
+	model.set_surface_override_material(FACE_SURFACE_ID, materialAsleep)
 
 func _on_cheese_state_changed(cheesed: bool) -> void:
 	if cheesed:
@@ -55,12 +64,7 @@ func _process(delta: float) -> void:
 	if not _is_on_attack_state():
 		return
 	if health <= 0.0:
-		currentState = "idle"
-		animation_player.play(currentState)
-		move_timer.start(randf_range(minMoveTime, maxMoveTime))
-		enemy_progress.visible = false
-		health = maxHealth
-		model.set_surface_override_material(FACE_SURFACE_ID, materialAsleep)
+		_force_reset()
 		return
 	health = clampf(health + regen * delta, 0, maxHealth)
 	enemy_progress.max_value = maxHealth
