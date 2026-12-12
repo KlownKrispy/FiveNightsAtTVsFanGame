@@ -486,6 +486,7 @@ _data = {
 }
 
 [node name="TV" type="AnimatedSprite3D" unique_id=308190938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6334748, 10)
 pixel_size = 0.005
 shaded = true
 sprite_frames = SubResource("SpriteFrames_7sc4i")

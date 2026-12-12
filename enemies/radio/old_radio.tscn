@@ -369,7 +369,7 @@ _data = {
 }
 
 [node name="OldRadio" type="AnimatedSprite3D" unique_id=905730075]
-transform = Transform3D(0.77384007, 0, -0.6333808, 0, 1, 0, 0.6333808, 0, 0.77384007, 0, 0, 0)
+transform = Transform3D(0.77384007, 0, -0.6333808, 0, 1, 0, 0.6333808, 0, 0.77384007, -7.0865264, 2, -1.9245106)
 shaded = true
 sprite_frames = SubResource("SpriteFrames_v2341")
 animation = &"idle"
