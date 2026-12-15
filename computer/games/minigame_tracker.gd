@@ -34,14 +34,14 @@ func win_minesweeper() -> void:
 	minesweeperLifetimeClears += 1
 	add_coins(5)
 
-var coinsBalance: int = 24
+var coinsBalance: int = 0
 var lifetimeCoins: int = 0
 
 func reset():
 	minesweeperLifetimeClears = 0
 	tetrisLifetimeLinesCleared = 0
 	flappyLifetimeScore = 0
-	coinsBalance = 24
+	coinsBalance = 0
 	lifetimeCoins = 0
 
 signal coins_changed(amount: int, total: int)

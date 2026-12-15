@@ -25,6 +25,8 @@ func _on_cheese_state_changed(cheesed: bool):
 	_isCheesed = cheesed
 
 func _process(delta: float) -> void:
+	if Night.is_paused():
+		return
 	if Night.is_daytime():
 		process_mode = Node.PROCESS_MODE_DISABLED
 		return
