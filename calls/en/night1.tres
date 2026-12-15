@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_4xrf2")
+numberLabel = "Big Boss"
 audioFile = ExtResource("1_8rdcg")
 subtitleFile = "res://calls/en/night1.sub.txt"
 metadata/_custom_type_script = "uid://dhexs552ee7q5"
