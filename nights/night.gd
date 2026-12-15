@@ -92,7 +92,7 @@ func get_current_night() -> NightConfig:
 
 func _on_minute_timer_timeout() -> void:
 	_minuteTimer.start(get_current_seconds_per_minute())
-	if is_paused():
+	if is_paused() or is_daytime():
 		return
 	_currentTime += 1
 	minute_passed.emit()
