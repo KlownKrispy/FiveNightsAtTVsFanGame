@@ -64,7 +64,6 @@ func _ready() -> void:
 	EventBus.internet_empty.connect(_on_internet_empty)
 	EventBus.internet_low.connect(_on_internet_low)
 	EventBus.internet_error_silence.connect(_on_internet_fullish)
-	start_night()
 
 var _activeTimeDilation := 1.0
 func _on_internet_empty() -> void:
