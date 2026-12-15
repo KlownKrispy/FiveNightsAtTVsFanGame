@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c2r2tappmuhxu"]
 
 [ext_resource type="Script" uid="uid://bx3kj0af5s45t" path="res://UI/ui.gd" id="1_e6gg6"]
-[ext_resource type="Texture2D" uid="uid://dnkqlijetmr5j" path="res://icon.svg" id="1_m6e0p"]
 [ext_resource type="Script" uid="uid://xpbk8nm6g7ci" path="res://UI/buttons/hover_button.gd" id="2_27fn8"]
+[ext_resource type="Texture2D" uid="uid://ciixap5rq7yo" path="res://UI/buttons/arrowbutton.png" id="2_c7tqi"]
 [ext_resource type="Script" uid="uid://c1k5glr7mogxb" path="res://UI/coins_panel.gd" id="4_3sbvi"]
 [ext_resource type="Texture2D" uid="uid://js8km225reqk" path="res://computer/ui_assets/tvos.png" id="5_nm1m0"]
 [ext_resource type="FontFile" uid="uid://bxbead6x187cy" path="res://cc0_assets/gnsh-bitmapfont/GNSH Bitmap Font.ttf" id="6_nm1m0"]
@@ -20,39 +20,41 @@ offset_top = 135.0
 offset_right = 128.0
 offset_bottom = 945.0
 size_flags_horizontal = 3
-texture = ExtResource("1_m6e0p")
+texture = ExtResource("2_c7tqi")
 expand_mode = 1
 script = ExtResource("2_27fn8")
 
 [node name="DownButton" type="TextureRect" parent="." unique_id=582433688]
 layout_mode = 0
-offset_left = 480.0
-offset_top = 952.0
-offset_right = 1440.0
-offset_bottom = 1080.0
+offset_left = 549.0
+offset_top = 1080.0
+offset_right = 677.0
+offset_bottom = 1890.0
+rotation = -1.5707964
 size_flags_horizontal = 3
-texture = ExtResource("1_m6e0p")
-expand_mode = 1
+texture = ExtResource("2_c7tqi")
 script = ExtResource("2_27fn8")
 
 [node name="UpButton" type="TextureRect" parent="." unique_id=2078892369]
 layout_mode = 0
-offset_left = 480.0
-offset_right = 1440.0
-offset_bottom = 128.0
+offset_left = 1359.0
+offset_right = 1487.0
+offset_bottom = 810.0
+rotation = 1.5707964
 size_flags_horizontal = 3
-texture = ExtResource("1_m6e0p")
+texture = ExtResource("2_c7tqi")
 expand_mode = 1
 script = ExtResource("2_27fn8")
 
 [node name="RightButton" type="TextureRect" parent="." unique_id=2000449642]
 layout_mode = 0
-offset_left = 1792.0
-offset_top = 135.0
-offset_right = 1920.0
-offset_bottom = 945.0
+offset_left = 1920.0
+offset_top = 945.0
+offset_right = 2048.0
+offset_bottom = 1755.0
+rotation = 3.1415927
 size_flags_horizontal = 3
-texture = ExtResource("1_m6e0p")
+texture = ExtResource("2_c7tqi")
 expand_mode = 1
 script = ExtResource("2_27fn8")
 
