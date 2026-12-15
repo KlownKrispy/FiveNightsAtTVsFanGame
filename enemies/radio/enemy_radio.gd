@@ -117,6 +117,9 @@ func move() -> void:
 		enemy_progress.visible = true
 
 func _on_move_timer_timeout() -> void:
+	if Night.is_paused():
+		move_timer.start(randf_range(minMoveTime, maxMoveTime))
+		return
 	if randf() <= moveChance:
 		move()
 	if currentState == "lose":

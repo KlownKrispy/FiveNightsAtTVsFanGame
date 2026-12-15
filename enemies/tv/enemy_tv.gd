@@ -130,6 +130,9 @@ func move() -> void:
 var attacking := false
 
 func _on_move_timer_timeout() -> void:
+	if Night.is_paused():
+		move_timer.start(randf_range(minMoveTime, maxMoveTime))
+		return
 	if _playerIsHiding and _is_on_attack_state():
 		_readyToAttack = true
 		move_timer.stop()

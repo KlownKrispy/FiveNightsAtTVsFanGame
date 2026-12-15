@@ -40,6 +40,12 @@ func _coins_changed(_amount: int, total: int) -> void:
 	if not disabled:
 		set_disabled(total < cost)
 
+## This is so hacky, don't call this if there are external reasons why it might be disabled
+## (such as being paused or only being able to buy it once in a night), because this will only
+## check if it's affordable!!!
+func _check_disabled() -> void:
+	_coins_changed(0, MinigameTracker.coinsBalance)
+
 func set_disabled(v: bool) -> void:
 	disabled = v
 	if disabled:

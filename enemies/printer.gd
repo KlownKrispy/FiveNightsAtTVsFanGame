@@ -13,12 +13,19 @@ enum PrinterError {
 }
 
 func _ready() -> void:
+	Night.paused.connect(_night_paused)
+	Night.unpaused.connect(_night_unpaused)
 	Night.night_changed.connect(_night_changed)
 	_night_changed()
 	_begin_error_clock()
 	EventBus.printer_error_resolved.connect(_on_error_resolved)
 	Night.minute_passed.connect(_minute_passed)
 	Night.time_skipped.connect(_time_skipped)
+
+func _night_paused() -> void:
+	error_timer.paused = true
+func _night_unpaused() -> void:
+	error_timer.paused = false
 
 func _night_changed() -> void:
 	if Night.get_current_night().printerActive and not Night.is_daytime():

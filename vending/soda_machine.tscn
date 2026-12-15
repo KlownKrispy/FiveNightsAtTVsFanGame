@@ -196,6 +196,7 @@ size = Vector3(0.38684082, 0.41882324, 1)
 
 [node name="CheeseButton" type="CSGBox3D" parent="." unique_id=423930207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.49, 2.814, -0.053)
+cast_shadow = 0
 use_collision = true
 collision_layer = 2
 collision_mask = 2
@@ -225,6 +226,7 @@ omni_range = 0.5
 
 [node name="TimeForwardButton" type="CSGBox3D" parent="." unique_id=1070591678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4901123, 2.5566826, -0.052532196)
+cast_shadow = 0
 use_collision = true
 collision_layer = 2
 collision_mask = 2
@@ -253,6 +255,7 @@ omni_range = 0.8830945
 
 [node name="TimeBackwardButton" type="CSGBox3D" parent="." unique_id=1220381411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4901123, 2.294328, -0.052532196)
+cast_shadow = 0
 use_collision = true
 collision_layer = 2
 collision_mask = 2
@@ -281,6 +284,7 @@ omni_range = 0.8830945
 
 [node name="InvestmentButton" type="CSGBox3D" parent="." unique_id=1241735065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.49, 2.0376618, -0.053)
+cast_shadow = 0
 use_collision = true
 collision_layer = 2
 collision_mask = 2

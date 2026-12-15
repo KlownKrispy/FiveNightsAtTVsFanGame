@@ -91,12 +91,14 @@ func get_current_night() -> NightConfig:
 	return _currentNight
 
 func _on_minute_timer_timeout() -> void:
+	_minuteTimer.start(get_current_seconds_per_minute())
+	if is_paused():
+		return
 	_currentTime += 1
 	minute_passed.emit()
 	time_changed.emit()
 	if (_currentTime % 60) == 0:
 		hour_passed.emit()
-	_minuteTimer.start(get_current_seconds_per_minute())
 
 func reverse_time(minutes: int) -> void:
 	if minutes <= 0:
@@ -113,6 +115,22 @@ func skip_time(minutes: int) -> void:
 	time_changed.emit()
 	time_skipped.emit(_currentTime - oldTime)
 
+func is_paused() -> bool:
+	return _callRunning
+
+var _callRunning := false
+
+var callRunning: bool:
+	get:
+		return _callRunning
+	set(v):
+		var wasPaused := is_paused()
+		if v and not wasPaused:
+			paused.emit()
+		_callRunning = v
+		if wasPaused and not is_paused():
+			unpaused.emit()
+
 signal night_changed
 
 signal time_changed
@@ -120,3 +138,6 @@ signal minute_passed
 signal hour_passed
 
 signal time_skipped(minutes: int)
+
+signal paused
+signal unpaused

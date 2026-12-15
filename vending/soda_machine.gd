@@ -27,7 +27,20 @@ func _ready() -> void:
 	Night.minute_passed.connect(_on_minute_passed)
 	EventBus.printer_errored.connect(_on_printer_errored)
 	EventBus.printer_error_resolved.connect(_on_printer_error_resolved)
+	Night.paused.connect(_night_paused)
+	Night.unpaused.connect(_night_unpaused)
 	_update_tooltips()
+
+func _night_paused() -> void:
+	cheese_button.set_disabled(true)
+	time_forward_button.set_disabled(true)
+	time_backward_button.set_disabled(true)
+	investment_button.set_disabled(true)
+func _night_unpaused() -> void:
+	cheese_button._check_disabled()
+	time_forward_button._check_disabled()
+	time_backward_button._check_disabled()
+	investment_button._check_disabled()
 
 func _pluralize(singular: String, amount: int) -> String:
 	if amount == 1:
