@@ -1,9 +1,11 @@
 extends Control
 
+@export var initialEmails: Array[EmailContents] = []
+
 func _ready() -> void:
 	EventBus.on_add_mail.connect(_add_mail)
-	EventBus.on_add_mail.emit(preload("uid://bw3s5us4ymo0t"))
-	EventBus.on_add_mail.emit(preload("uid://dwe7u1kl31nad"))
+	for email in initialEmails:
+		EventBus.on_add_mail.emit(email)
 
 func _on_mail_exit_button_pressed() -> void:
 	visible = false

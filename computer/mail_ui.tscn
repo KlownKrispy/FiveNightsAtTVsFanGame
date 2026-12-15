@@ -2,9 +2,15 @@
 
 [ext_resource type="Script" uid="uid://b4cb68jxh8c05" path="res://computer/mail_ui.gd" id="1_xf644"]
 [ext_resource type="Texture2D" uid="uid://bv46c2o1seh2k" path="res://computer/ui_assets/window.png" id="2_k6hog"]
+[ext_resource type="Script" uid="uid://nqcoxh6fm1o6" path="res://computer/emails/email_contents.gd" id="2_y6rfm"]
 [ext_resource type="Texture2D" uid="uid://c0gaan5mjkgyv" path="res://computer/ui_assets/exit.png" id="3_6stmp"]
+[ext_resource type="Resource" uid="uid://dwe7u1kl31nad" path="res://computer/emails/tutorial_0.tres" id="3_38yx5"]
 [ext_resource type="Theme" uid="uid://c8jtowcipcue5" path="res://computer/ui_assets/mail_entry_button.tres" id="4_k6hog"]
+[ext_resource type="Resource" uid="uid://d2iiyoqkttkc3" path="res://computer/emails/tutorial_1.tres" id="4_xjhnq"]
 [ext_resource type="StyleBox" uid="uid://cw13p1u8d52rc" path="res://computer/emails/email_contents_stylebox.tres" id="5_6stmp"]
+[ext_resource type="Resource" uid="uid://de35gd6xp2w06" path="res://computer/emails/tutorial_2.tres" id="5_himt0"]
+[ext_resource type="Resource" uid="uid://dgaykwwuhyh04" path="res://computer/emails/tutorial_3.tres" id="6_3p8du"]
+[ext_resource type="Resource" uid="uid://cydxtf2ycyrwd" path="res://computer/emails/tutorial_4.tres" id="7_layeb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2341"]
 content_margin_left = 8.0
@@ -25,6 +31,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_xf644")
+initialEmails = Array[ExtResource("2_y6rfm")]([ExtResource("3_38yx5"), ExtResource("4_xjhnq"), ExtResource("5_himt0"), ExtResource("6_3p8du"), ExtResource("7_layeb")])
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=2066382750]
 layout_mode = 0

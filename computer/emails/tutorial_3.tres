@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EmailContents" format=3 uid="uid://dgaykwwuhyh04"]
+
+[ext_resource type="Script" uid="uid://nqcoxh6fm1o6" path="res://computer/emails/email_contents.gd" id="1_ad12d"]
+
+[resource]
+script = ExtResource("1_ad12d")
+subject = "can they make a secretary too?"
+sender = "Boss Man <bossman52@fna.tv>"
+receiver = "May Happ <happ.may+0@fna.tv>"
+body = "good emailing to you HAPP. I hope you don’t have to print out this email.. THIS IS BECAUSE WE’RE DONE WITH PRINTERS!!! Instead, PRINTER! A cloned kitty primed and prepared for printing preparations and operations! Internet, if Internet was a bit more of an adult and less of a cable nibbler! Anyways, printer’s hand printed work is miraculous, but these miracles can be stunted hard! We’ve set up a system that detects when she stops working for too long, and a pop up will show up to let you know if she’s a goner! Sometimes it’s no food being dispensed, sometimes she gets distracted by her darn cat bell! Or cow bell... be sure to go around your camera system to find the buttons to fix’er up! GOOD NIGHTSHIFTING HAPP!!!"
+metadata/_custom_type_script = "uid://nqcoxh6fm1o6"

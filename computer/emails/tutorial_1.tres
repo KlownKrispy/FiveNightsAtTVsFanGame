@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EmailContents" format=3 uid="uid://d2iiyoqkttkc3"]
+
+[ext_resource type="Script" uid="uid://nqcoxh6fm1o6" path="res://computer/emails/email_contents.gd" id="1_suoie"]
+
+[resource]
+script = ExtResource("1_suoie")
+subject = "why is he green???"
+sender = "Boss Man <bossman52@fna.tv>"
+receiver = "May Happ <happ.may+0@fna.tv>"
+body = "good emailing to you HAPP. I hope this email serves as goods.. and services, to your brain, so you can do your job, that I pay you to do! Okay, radio has been complaining about the bright lights in the storage room, and how internet is there, so he’s opted to sleep in the empty cubicle next to you. He’ll wake up and try to drag you over for play as well, with the same issues as TV… solution’s simple! Turn to your left, and use his light sensitivity against’em with ya flashlight we gave ya for power outages! [Press CTRL] burn’em enough and he’ll be knocked out right away! GOOD NIGHTSHIFTING HAPP!!!"
+metadata/_custom_type_script = "uid://nqcoxh6fm1o6"

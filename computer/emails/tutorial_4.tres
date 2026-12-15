@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EmailContents" format=3 uid="uid://cydxtf2ycyrwd"]
+
+[ext_resource type="Script" uid="uid://nqcoxh6fm1o6" path="res://computer/emails/email_contents.gd" id="1_q0o0v"]
+
+[resource]
+script = ExtResource("1_q0o0v")
+subject = "GOOD SLACKING???"
+sender = "Boss Man <bossman52@fna.tv>"
+receiver = "May Happ <happ.may+0@fna.tv>"
+body = "good emailing to you HAPP.. I’m surprised you opened this tab instead of the minigames tab!!! Since we’re working on making little games for little corpos.. just cornering everything and anything tech in the world! And I know you just LOOOVE drinking a medically unadvisable amount of soda! So GUESS WHAT!!!!!... play some minigames good, take your pick, you’ll get some cat coins, and the vending machine next to you will check your balance on your computer and dispense a good drink for ya to get through the night! They’re game changers.. seen’ya turn into a whole different person when ya drink’em! And you have a different reaction to each one.. maybe it’ll help you more in your night shift… GOOD NIGHTSHIFTING HAPP!!!
+"
+metadata/_custom_type_script = "uid://nqcoxh6fm1o6"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EmailContents" format=3 uid="uid://de35gd6xp2w06"]
+
+[ext_resource type="Script" uid="uid://nqcoxh6fm1o6" path="res://computer/emails/email_contents.gd" id="1_yx2vs"]
+
+[resource]
+script = ExtResource("1_yx2vs")
+subject = "cables cables cables.. why do I even work here?"
+sender = "Boss Man <bossman52@fna.tv>"
+receiver = "May Happ <happ.may+0@fna.tv>"
+body = "good emailing to you HAPP. I hope this email gets through to you through internet... SPEAKING OF!!!... That pink bugger’s taken the storage room, at the expense of that radioactive green sunlight dodger, and.. well, if you don’t keep’er happy, our internet cable signal gets real weird! We have a button, computer side, for you to control this kitty.. keep that bar up, and you’ll finish your shift in a flash, don’t touch it at all.. and you’ll feel like every minute’s that much longer! GOOD NIGHTSHIFTING HAPP!!!"
+metadata/_custom_type_script = "uid://nqcoxh6fm1o6"
