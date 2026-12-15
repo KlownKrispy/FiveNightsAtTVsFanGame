@@ -28,20 +28,6 @@ func _input(event: InputEvent) -> void:
 	if object.name != "ComputerScreenCollider":
 		return
 	var area: Area3D = object
-	"""
-	if event is InputEventMouse:
-		var transformedPosition := interact_ray.get_collision_point()
-		transformedPosition = area.to_local(transformedPosition)
-		const resolution := Vector2(683, 512)
-		const areaSize := Vector3(0.4 * 4.0/3.0, 0.4, 0.01)
-		transformedPosition /= areaSize
-		transformedPosition.y *= -1.0
-		transformedPosition.y -= 0.025
-		transformedPosition += Vector3.ONE * 0.5
-		var mousePos := Vector2(transformedPosition.x, transformedPosition.y)
-		mousePos *= resolution
-		event.position = mousePos
-	"""
 	if event is InputEventMouse:
 		var cs: ComputerScreen = area.computer
 		var cursor: Node2D = cs.get_node("Cursor")
