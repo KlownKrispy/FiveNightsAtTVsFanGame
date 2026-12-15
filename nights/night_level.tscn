@@ -21,6 +21,8 @@
 [ext_resource type="Script" uid="uid://dytrxkhcbfpbw" path="res://enemies/tv/enemy_tv.gd" id="16_x77h2"]
 [ext_resource type="AudioStream" uid="uid://dg726xxq47x2n" path="res://enemies/concrete_walk.wav" id="17_dubys"]
 [ext_resource type="AudioStream" uid="uid://dp44d4ymdgua8" path="res://enemies/tv/tv_meow.wav" id="18_2x6xh"]
+[ext_resource type="AudioStream" uid="uid://bry1l2im0bndq" path="res://calls/en/night1.wav" id="22_j1848"]
+[ext_resource type="Script" uid="uid://bvjqqckb8nmsr" path="res://calls/call_stream_player.gd" id="22_wgnbp"]
 
 [sub_resource type="Environment" id="Environment_v2341"]
 background_mode = 1
@@ -1076,10 +1078,81 @@ visible = false
 transform = Transform3D(-4.371139e-08, 0.8660254, -0.49999997, 0, 0.49999997, 0.8660254, 1, 3.7855173e-08, -2.1855692e-08, 0, 18, 0)
 visible = false
 
+[node name="CallStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1866410115]
+stream = ExtResource("22_j1848")
+bus = &"Calls"
+script = ExtResource("22_wgnbp")
+
+[node name="ProgressBar" type="ProgressBar" parent="CallStreamPlayer" unique_id=448490881]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -168.0
+offset_right = 320.0
+offset_bottom = -152.0
+grow_horizontal = 2
+grow_vertical = 0
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="CallLabel" type="RichTextLabel" parent="CallStreamPlayer/ProgressBar" unique_id=957727568]
+layout_mode = 0
+offset_top = -26.0
+offset_right = 640.0
+offset_bottom = -3.0
+bbcode_enabled = true
+text = "Unknown Number"
+fit_content = true
+
+[node name="Duration" type="RichTextLabel" parent="CallStreamPlayer/ProgressBar" unique_id=654410073]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -26.0
+offset_right = 640.0
+offset_bottom = -3.0
+text = "0:00/0:00"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="MuteButton" type="Button" parent="CallStreamPlayer/ProgressBar" unique_id=921673070]
+layout_mode = 0
+offset_left = 659.0
+offset_top = -48.0
+offset_right = 723.0
+offset_bottom = 16.0
+tooltip_text = "Skip the call and start the clock for the night!"
+theme_override_font_sizes/font_size = 32
+text = "🔇"
+
+[node name="Subtitle" type="RichTextLabel" parent="CallStreamPlayer/ProgressBar" unique_id=74074078]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -116.0
+offset_right = 640.0
+offset_bottom = -48.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "Uhhh... hi? (beeping) ...Okay, it's on. Hello, Happ!!! Congrats on getting the night shift!"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="FinishedSoundPlayer" type="AudioStreamPlayer" parent="CallStreamPlayer" unique_id=261048801]
+stream = ExtResource("22_j1848")
+bus = &"Sound Effects"
+
 [connection signal="animation_finished" from="PlayerCamera/CameraAnimator" to="PlayerCamera" method="_on_camera_animator_animation_finished"]
 [connection signal="timeout" from="Enemies/Radio/MoveTimer" to="Enemies/Radio" method="_on_move_timer_timeout"]
 [connection signal="timeout" from="Enemies/Printer/ErrorTimer" to="Enemies/Printer" method="_on_error_timer_timeout"]
 [connection signal="timeout" from="Enemies/TV/MoveTimer" to="Enemies/TV" method="_on_move_timer_timeout"]
+[connection signal="finished" from="CallStreamPlayer" to="CallStreamPlayer" method="_on_finished"]
+[connection signal="pressed" from="CallStreamPlayer/ProgressBar/MuteButton" to="CallStreamPlayer" method="_on_mute_button_pressed"]
 
 [editable path="Office"]
 [editable path="Office/SubViewport/Computer"]

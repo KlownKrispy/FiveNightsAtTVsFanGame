@@ -73,16 +73,18 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="MailViewer" type="Control" parent="." unique_id=1144100115]
+clip_contents = true
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 304.0
+offset_top = 32.0
+offset_right = 675.0
+offset_bottom = 472.0
 
 [node name="BodyContainer" type="PanelContainer" parent="MailViewer" unique_id=443431818]
 layout_mode = 0
-offset_left = 304.0
-offset_top = 150.0
-offset_right = 675.0
-offset_bottom = 472.0
+offset_top = 118.0
+offset_right = 371.0
+offset_bottom = 440.0
 theme_override_styles/panel = ExtResource("5_6stmp")
 metadata/_edit_group_ = true
 
@@ -94,10 +96,8 @@ theme = ExtResource("4_k6hog")
 
 [node name="MetaContainer" type="PanelContainer" parent="MailViewer" unique_id=710237252]
 layout_mode = 0
-offset_left = 304.0
-offset_top = 32.0
-offset_right = 675.0
-offset_bottom = 150.0
+offset_right = 371.0
+offset_bottom = 118.0
 theme = ExtResource("4_k6hog")
 metadata/_edit_group_ = true
 

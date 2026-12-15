@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="NightConfig" format=3 uid="uid://jh2ryc63wusi"]
 
+[ext_resource type="Resource" uid="uid://equoj8eblrcs" path="res://calls/en/night1.tres" id="1_u0ogo"]
 [ext_resource type="Script" uid="uid://7cbf7kymqig" path="res://nights/night_config.gd" id="1_ykqfg"]
 
 [resource]
 script = ExtResource("1_ykqfg")
+nightCall = ExtResource("1_u0ogo")
 metadata/_custom_type_script = "uid://7cbf7kymqig"

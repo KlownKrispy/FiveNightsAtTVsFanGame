@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CallResource" format=3 uid="uid://equoj8eblrcs"]
+
+[ext_resource type="Script" uid="uid://dhexs552ee7q5" path="res://calls/call.gd" id="1_4xrf2"]
+[ext_resource type="AudioStream" uid="uid://bry1l2im0bndq" path="res://calls/en/night1.wav" id="1_8rdcg"]
+
+[resource]
+script = ExtResource("1_4xrf2")
+audioFile = ExtResource("1_8rdcg")
+subtitleFile = "res://calls/en/night1.sub.txt"
+metadata/_custom_type_script = "uid://dhexs552ee7q5"

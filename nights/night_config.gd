@@ -1,7 +1,10 @@
 class_name NightConfig
 extends Resource
 
-#region Time
+#region Night
+@export_group("Misc")
+## Audio to play at the start of the night, before the night properly begins
+@export var nightCall: CallResource = null
 @export_group("Time")
 ## Number of minutes since 12AM, negative should work
 @export var nightTimeStart: int = 0
@@ -9,7 +12,7 @@ extends Resource
 @export var nightLength: int = 60 * 6
 ## Number of minutes of overtime maximum
 @export var maxOvertime: int = 60 * 2
-#endregion Time
+#endregion Night
 
 #region Radio
 @export_group("Radio", "radio")
