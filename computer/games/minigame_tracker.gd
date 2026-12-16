@@ -11,7 +11,7 @@ var pointsToScoreTetris: int = 4
 var pointsToScoreFlappy: int = 2
 
 func add_tetris_lines(lines: int) -> void:
-	if Night.is_daytime():
+	if not _score_coins():
 		return
 	tetrisLifetimeLinesCleared += lines
 	var coins := int(floor(lines / float(pointsToScoreTetris)))
@@ -20,7 +20,7 @@ func add_tetris_lines(lines: int) -> void:
 	_partialScoreTetris = _partialScoreTetris % pointsToScoreTetris
 	add_coins(coins)
 func add_flappy_pipes(pipes: int) -> void:
-	if Night.is_daytime():
+	if not _score_coins():
 		return
 	flappyLifetimeScore += pipes
 	var coins := int(floor(pipes / float(pointsToScoreFlappy)))
@@ -28,11 +28,17 @@ func add_flappy_pipes(pipes: int) -> void:
 	coins += int(floor(_partialScoreFlappy / float(pointsToScoreFlappy)))
 	_partialScoreFlappy = _partialScoreFlappy % pointsToScoreFlappy
 	add_coins(coins)
-func win_minesweeper() -> void:
+func _score_coins() -> bool:
 	if Night.is_daytime():
+		return false
+	if Night.is_paused():
+		return false
+	return true
+func win_minesweeper(difficultyReward: int) -> void:
+	if not _score_coins():
 		return
 	minesweeperLifetimeClears += 1
-	add_coins(5)
+	add_coins(difficultyReward)
 
 var coinsBalance: int = 0
 var lifetimeCoins: int = 0

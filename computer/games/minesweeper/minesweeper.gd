@@ -1,3 +1,4 @@
+class_name Minesweeper
 extends Node2D
 
 enum Difficulty {
@@ -70,6 +71,7 @@ func _on_minesweeper_tiles_game_lost() -> void:
 	_change_game_visiblity(false)
 
 func _on_minesweeper_tiles_game_won() -> void:
+	MinigameTracker.win_minesweeper(difficultyRewards[difficulty])
 	_change_game_visiblity(false)
 
 signal minesweeper_closed
