@@ -1,6 +1,8 @@
 extends Node
 
+@warning_ignore("unused_private_class_variable")
 var _debugNight: NightConfig = preload("uid://jh2ryc63wusi")
+
 var _night1: NightConfig = preload("uid://c3qheqxto73ab")
 var _currentNight: NightConfig = _night1
 
@@ -47,15 +49,39 @@ func get_overtime_amount() -> int:
 func is_in_overtime() -> bool:
 	return (get_overtime_amount() > 0)
 
+var excessOvertimeCount: int = 0
+var maxExcessOvertime: int = 1
+
 func end_night() -> void:
 	var overtime: int = get_current_time() - get_current_night().nightTimeStart - get_current_night().nightLength
 	if overtime >= get_current_night().maxOvertime:
-		print("You beat the debug night! But you had too much overtime...")
-	elif overtime > 0:
-		print("You beat the debug night with %d minutes of overtime!" % overtime)
-	else:
-		print("You beat the debug night with NO overtime!")
-	get_tree().quit()
+		excessOvertimeCount += 1
+		if excessOvertimeCount > maxExcessOvertime:
+			print("Too much overtime! Game over! TODO")
+			get_tree().quit()
+	if overtime <= 0:
+		print("TODO zero overtime")
+	var scn := _next_night()
+	if scn == null:
+		get_tree().exit(0)
+	if get_tree().change_scene_to_packed(scn) != Error.OK:
+		print("Uhhh failed to change scene? ", scn)
+		get_tree().exit(1)
+
+func _next_night() -> PackedScene:
+	if get_current_night().nextNight == null:
+		return null
+	var next: PackedScene = get_current_night().dayTransitionScene
+	if next != null:
+		return next
+	next = get_current_night().dayScene
+	if next != null:
+		return next
+	next = get_current_night().nightTransitionScene
+	if next != null:
+		return next
+	next = get_current_night().nextNight.nightScene
+	return next
 
 func _ready() -> void:
 	_minuteTimer = Timer.new()
