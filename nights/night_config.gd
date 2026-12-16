@@ -5,6 +5,17 @@ extends Resource
 @export_group("Misc")
 ## Audio to play at the start of the night, before the night properly begins
 @export var nightCall: CallResource = null
+## Next night, null is end of game
+@export var nextNight: NightConfig = null
+## Night scene
+@export var nightScene: PackedScene = preload("uid://cvwyptpf5xbu4")
+## Night->Day transition scene
+@export var dayTransitionScene: PackedScene = null
+## Day Scene
+@export var dayScene: PackedScene = preload("uid://cscgi4nu3s6a")
+## Day->NextNight transition scene
+@export var nightTransitionScene: PackedScene = null
+
 @export_group("Time")
 ## Number of minutes since 12AM, negative should work
 @export var nightTimeStart: int = 0

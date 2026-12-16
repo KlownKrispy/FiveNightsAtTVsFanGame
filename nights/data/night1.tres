@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NightConfig" format=3 uid="uid://c3qheqxto73ab"]
+
+[ext_resource type="Resource" uid="uid://equoj8eblrcs" path="res://calls/en/night1.tres" id="1_75q73"]
+[ext_resource type="Script" uid="uid://7cbf7kymqig" path="res://nights/night_config.gd" id="1_a37v5"]
+[ext_resource type="Resource" uid="uid://ba8wkr7u3d6fn" path="res://nights/data/night2.tres" id="1_okym2"]
+
+[resource]
+script = ExtResource("1_a37v5")
+nightCall = ExtResource("1_75q73")
+nextNight = ExtResource("1_okym2")
+radioActive = false
+internetActive = false
+metadata/_custom_type_script = "uid://7cbf7kymqig"

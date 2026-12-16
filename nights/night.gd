@@ -1,7 +1,8 @@
 extends Node
 
 var _debugNight: NightConfig = preload("uid://jh2ryc63wusi")
-var _currentNight := _debugNight
+var _night1: NightConfig = preload("uid://c3qheqxto73ab")
+var _currentNight: NightConfig = _night1
 
 var _minuteTimer: Timer = null
 
@@ -74,6 +75,8 @@ func _on_internet_fullish() -> void:
 	_activeTimeDilation = get_current_night().internetBonusTimeDilation
 
 func get_time_dilation() -> float:
+	if not get_current_night().internetActive:
+		return 1.0
 	return _activeTimeDilation
 
 func get_current_seconds_per_minute() -> float:
