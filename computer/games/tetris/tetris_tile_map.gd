@@ -437,6 +437,7 @@ func _get_drop_distance() -> int:
 	return dropDistance
 
 func _hard_drop() -> void:
+	lock_timer.stop()
 	var dropDistance = _get_drop_distance()
 	for p in currentPiece:
 		set_cell(p, -1)
