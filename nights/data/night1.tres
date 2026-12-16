@@ -2,7 +2,9 @@
 
 [ext_resource type="Resource" uid="uid://equoj8eblrcs" path="res://calls/en/night1.tres" id="1_75q73"]
 [ext_resource type="Script" uid="uid://7cbf7kymqig" path="res://nights/night_config.gd" id="1_a37v5"]
+[ext_resource type="PackedScene" uid="uid://cscgi4nu3s6a" path="res://nights/day/day_level.tscn" id="1_i650t"]
 [ext_resource type="Resource" uid="uid://ba8wkr7u3d6fn" path="res://nights/data/night2.tres" id="1_okym2"]
+[ext_resource type="PackedScene" uid="uid://cvwyptpf5xbu4" path="res://nights/night_level.tscn" id="4_uy6oh"]
 
 [resource]
 script = ExtResource("1_a37v5")
